@@ -1,0 +1,111 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: マスターの豆えらび。Lambda で動かし、薦めた記録を S3 に残す。
+
+Parameters:
+  ImageUri:
+    Type: String
+  SecretsPath:
+    Type: String
+    Default: /coffee
+  MaxConcurrency:
+    Description: 同時に動かす数の上限。空なら、アカウントの上限に従う。
+    Type: String
+    Default: ""
+  DeployedAt:
+    Description: 変えるとサーバーが起動し直し、合言葉とキーを読み直す。
+    Type: String
+
+Conditions:
+  HasMaxConcurrency: !Not [!Equals [!Ref MaxConcurrency, ""]]
+
+Resources:
+  Records:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: coffee
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: s3:PutObject
+                Resource: !Sub "${Records.Arn}/records/*"
+              - Effect: Allow
+                Action: ssm:GetParametersByPath
+                Resource:
+                  - !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SecretsPath}"
+                  - !Sub "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SecretsPath}/*"
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt Logs.Arn
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 30
+
+  App:
+    Type: AWS::Lambda::Function
+    Properties:
+      PackageType: Image
+      Code: { ImageUri: !Ref ImageUri }
+      Architectures: [arm64]
+      Role: !GetAtt Role.Arn
+      MemorySize: 1024
+      Timeout: 30
+      ReservedConcurrentExecutions: !If
+        - HasMaxConcurrency
+        - !Ref MaxConcurrency
+        - !Ref AWS::NoValue
+      LoggingConfig: { LogGroup: !Ref Logs }
+      Environment:
+        Variables:
+          COFFEE_SECRETS_PATH: !Ref SecretsPath
+          COFFEE_LOG_BUCKET: !Ref Records
+          DEPLOYED_AT: !Ref DeployedAt
+
+  Url:
+    Type: AWS::Lambda::Url
+    Properties:
+      TargetFunctionArn: !Ref App
+      AuthType: NONE
+
+  # 関数 URL を開くには、次の2つの許可が両方要る。合言葉はアプリが確かめる。
+  AllowUrl:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref App
+      Action: lambda:InvokeFunctionUrl
+      Principal: "*"
+      FunctionUrlAuthType: NONE
+
+  AllowInvokeFromUrl:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref App
+      Action: lambda:InvokeFunction
+      Principal: "*"
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  Url:
+    Value: !GetAtt Url.FunctionUrl
+  RecordsBucket:
+    Value: !Ref Records

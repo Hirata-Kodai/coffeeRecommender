@@ -1,0 +1,13 @@
+# 要るものだけを入れる。.env と記録は、ここに書き足さない限り入らない。
+*
+!backend/pyproject.toml
+!backend/uv.lock
+!backend/src
+!data/beans.json
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src
+**/__pycache__
