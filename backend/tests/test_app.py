@@ -214,6 +214,13 @@ class Testマスターの言葉:
 
         assert ask_words(client) == {**speech, "source": "gemini"}
 
+    @pytest.mark.parametrize("step", ["detail", "budget"])
+    def test_途中の画面ではキーがあっても通信せず定型文で答える(
+        self, start, gemini, step
+    ):
+        assert ask_words(start("test-key"), step=step)["source"] == "template"
+        assert gemini.requests == []
+
     def test_Geminiには保存しない指定と仕様のモデルで送る(self, start, gemini):
         client = start("test-key")
         gemini.says(good_speech(client))

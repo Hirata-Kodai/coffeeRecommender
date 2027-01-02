@@ -1,4 +1,4 @@
-"""マスターの言葉。Gemini が使えない時は定型文で答える。"""
+"""マスターの言葉。おすすめだけ Gemini に作らせ、使えない時とほかの場面は定型文で答える。"""
 
 import json
 import logging
@@ -94,7 +94,7 @@ class Master:
 
     def speak(self, scene: Scene) -> Words:
         template = _template(scene)
-        if self._api_key:
+        if self._api_key and isinstance(scene, ResultScene):
             try:
                 speech = self._ask_gemini(scene, template)
                 return Words(source="gemini", **speech.model_dump())
@@ -102,7 +102,7 @@ class Master:
                 logger.warning("Gemini の言葉を使えないため定型文にします: %s", error)
         return Words(source="template", **template.model_dump())
 
-    def _ask_gemini(self, scene: Scene, template: Speech) -> Speech:
+    def _ask_gemini(self, scene: ResultScene, template: Speech) -> Speech:
         facts = json.dumps(_facts(scene, template), ensure_ascii=False)
         response = self._client.post(
             GEMINI_URL,
@@ -134,7 +134,6 @@ INSTRUCTION = """\
 
 - headline は45字以内、note は70字以内、reasons の text は1件90字以内。
 - 「見本」は同じ場面の定型文です。伝える内容は見本にそろえ、言い回しを自然にしてください。
-- note が質問で終わる見本なら、同じ質問で終えてください。
 - reasons は「おすすめ」にある豆の bean_id ごとに1件ずつ書きます。おすすめがなければ空にします。
 - 味、産地、価格、件数は、JSON にないことを書かないでください。順位も変えないでください。
 - 絵文字、箇条書き、英語の前置きは使わないでください。
@@ -176,7 +175,7 @@ def _numbers(text: str) -> set[int]:
     return {int(number) for number in re.findall(r"\d+", plain)}
 
 
-def _facts(scene: Scene, template: Speech) -> dict:
+def _facts(scene: ResultScene, template: Speech) -> dict:
     order = scene.order
     answers = {
         "好きな味": TASTES[order.taste].name,
@@ -187,46 +186,28 @@ def _facts(scene: Scene, template: Speech) -> dict:
         "価格の好み": PRICE_ORDERS[order.price_order],
         "続けての相談": TWEAKS[order.tweak] if order.tweak else None,
     }
-    sample = template.model_dump()
-    match scene:
-        case TableScene(step=step, table=table):
-            return {
-                "場面": STEP_NAMES[step],
-                "答え": answers,
-                "台の豆": [
-                    {
-                        "名前": b.name,
-                        "味": taste_words(b, order),
-                        "100g価格": b.price_per_100g,
-                    }
-                    for b in table.stage
-                ],
-                "下げた豆": _lowered_facts(table.lowered),
-                "見本": sample,
+    return {
+        "場面": "おすすめを伝える",
+        "答え": answers,
+        "おすすめ": [
+            {
+                "bean_id": p.bean.id,
+                "名前": p.bean.name,
+                "役割": ROLE_NAMES[p.role],
+                "味と根拠の語": {
+                    FLAVORS[f]: p.bean.evidence[f]
+                    for f, score in p.bean.scores.items()
+                    if score
+                },
+                "地図の位置": position_text(p.bean),
+                "100g価格": p.bean.price_per_100g,
+                "苦手なもの": dislike_note(p.bean, order),
             }
-        case ResultScene(recommendation=recommendation):
-            return {
-                "場面": "おすすめを伝える",
-                "答え": answers,
-                "おすすめ": [
-                    {
-                        "bean_id": p.bean.id,
-                        "名前": p.bean.name,
-                        "役割": ROLE_NAMES[p.role],
-                        "味と根拠の語": {
-                            FLAVORS[f]: p.bean.evidence[f]
-                            for f, score in p.bean.scores.items()
-                            if score
-                        },
-                        "地図の位置": position_text(p.bean),
-                        "100g価格": p.bean.price_per_100g,
-                        "苦手なもの": dislike_note(p.bean, order),
-                    }
-                    for p in recommendation.picks
-                ],
-                "下げた豆": _lowered_facts(recommendation.lowered),
-                "見本": sample,
-            }
+            for p in scene.recommendation.picks
+        ],
+        "下げた豆": _lowered_facts(scene.recommendation.lowered),
+        "見本": template.model_dump(),
+    }
 
 
 def _lowered_facts(lowered: tuple[Lowered, ...]) -> list[dict]:
@@ -235,11 +216,6 @@ def _lowered_facts(lowered: tuple[Lowered, ...]) -> list[dict]:
         for item in lowered
     ]
 
-
-STEP_NAMES = {
-    TableStep.DETAIL: "好きな香りと苦手なものを聞く",
-    TableStep.BUDGET: "予算を聞く",
-}
 
 ROLE_NAMES = {
     Role.BEST: "いちばんのおすすめ",

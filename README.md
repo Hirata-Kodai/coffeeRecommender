@@ -16,9 +16,28 @@ cd backend && uv run uvicorn --factory coffee_app.main:app --host 127.0.0.1 --po
 
 http://127.0.0.1:8000 を開きます。
 
-マスターの言葉を Gemini に作らせる時は、サーバーを起動する前に環境変数 `GEMINI_API_KEY` を設定します。設定がない時や、Gemini から使える返事が来ない時は、定型文になります。
+### おすすめの言葉を Gemini に作らせる
 
-画面を直しながら確かめる時は、サーバーを動かしたまま `frontend` で `npm run dev` を実行します。
+おすすめを出す時のマスターの言葉と、豆ごとの理由文だけに使います。モデルは Gemini 3.8 Flash です。キーがない時や、Gemini から使える返事が来ない時は、定型文になります。
+
+1. [Google AI Studio](https://aistudio.google.com/apikey) で API キーを作ります。
+2. リポジトリ直下に `.env` を作り、次の1行を書きます。`.env` は git に入りません。
+
+   ```
+   GEMINI_API_KEY=ここにキー
+   ```
+
+3. `.env` を読む形でサーバーを起動します。
+
+   ```bash
+   cd backend && uv run --env-file ../.env uvicorn --factory coffee_app.main:app --host 127.0.0.1 --port 8000
+   ```
+
+定型文になった時は、サーバーを起動したターミナルに理由が出ます。
+
+### 画面を直しながら確かめる
+
+サーバーを動かしたまま `frontend` で `npm run dev` を実行します。
 
 ## テスト
 
