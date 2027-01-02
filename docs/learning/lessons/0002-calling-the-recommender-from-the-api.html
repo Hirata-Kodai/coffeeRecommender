@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 API から推薦部品を呼ぶ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+<header>
+<p class="note">推薦ロジック　レッスン2</p>
+<h1>API から推薦部品を呼ぶ</h1>
+<p class="lead">読み終えると、リクエストがどこで止まり、何かを変えたい時にどのファイルを直すかを言えます。</p>
+</header>
+
+<p>推薦部品を使う側が知っておくことは、この1行に収まります。</p>
+<pre><code>recommend(beans, order) -&gt; Recommendation</code></pre>
+<p>豆の表と答えを渡すと、結果が返ります。<a href="0001-from-answers-to-three-beans.html">レッスン1</a>の「外す、並べる、選ぶ」は、すべてこの中で起きます。推薦部品は HTTP も JSON も知りません。その変換は API の仕事です。</p>
+
+<h2>1件のリクエストを追う</h2>
+<p>レッスン1と同じ「濃いビターチョコ、ナッツやチョコが好き、スパイスが苦手、1,000円まで」で、<code>POST /api/recommendation</code> を呼びます。</p>
+
+<h3>入口: JSON を <code>Order</code> にする</h3>
+<p>届いた JSON の <code>order</code> の部分です。</p>
+<pre><code>{"taste": "bitter_rich",
+ "aromas": ["nutty"], "dislikes": ["spicy"],
+ "budget": 1000, "price_order": "low_first"}</code></pre>
+<p><code>taste</code> は地図の答えです。<code>"bitter_rich"</code> は「苦くて、どっしり」の区画を指します。「真ん中くらい」は <code>"middle"</code>、「よく分からない」は <code>"unknown"</code> です。</p>
+<p>これを2段階で変換します。検査する内容が違います。</p>
+<div class="scroll"><table>
+<thead><tr><th>型</th><th>場所</th><th>調べること</th><th>止める例</th></tr></thead>
+<tbody>
+<tr><td><code>OrderIn</code></td><td>API</td><td class="wrap"><strong>形</strong>。項目がそろい、知っている香りか</td><td class="wrap"><code>"milk"</code> という香り</td></tr>
+<tr><td><code>Order</code></td><td>推薦部品</td><td class="wrap"><strong>決まり</strong>。好きと苦手が重ならない、予算は選択肢の中、など</td><td class="wrap">予算900円、苦い側を選んで苦みが苦手</td></tr>
+</tbody></table></div>
+<p>形の検査は <a href="https://fastapi.tiangolo.com/ja/tutorial/body/#results">FastAPI が型を見て行います</a>。決まりの検査は <code>Order</code> の <code>__post_init__</code> にあり、<a href="https://docs.python.org/ja/3/library/dataclasses.html#post-init-processing">作った直後に自動で呼ばれます</a>。だから、決まりを破った <code>Order</code> は作れません。<code>recommend</code> は、受け取った答えを調べ直さずに済みます。</p>
+<p>このアプリでは、どちらで止まっても API は 422 を返します。</p>
+
+<h3>呼び出し: 中心は3行</h3>
+<pre><code>order = body.order.to_order()      # OrderIn を Order にする
+result = recommend(beans, order)   # 推薦部品を呼ぶ
+journal.record(...)                # 記録を残す</code></pre>
+<p><code>beans</code> は、起動した時に読んだ48件です。リクエストには含まれません。記録を残すのも API の側で、推薦部品はファイルに何も書きません。</p>
+
+<h3>出口: <code>Recommendation</code> を返事にする</h3>
+<p>推薦部品は、豆と役割を型で返します。API はそれを画面で使う形に直します。</p>
+<div class="scroll"><table>
+<thead><tr><th>推薦部品が返すもの</th><th>API の返事</th></tr></thead>
+<tbody>
+<tr><td class="wrap"><code>Pick(ハウスブレンド, Role.BEST)</code></td><td class="wrap"><code>"role": "best"</code> と、店名や価格など</td></tr>
+<tr><td class="wrap"><code>OverBudget(excess=156)</code></td><td class="wrap"><code>"ご予算を156円超えます"</code></td></tr>
+<tr><td class="wrap"><code>fit_count=6</code></td><td class="wrap">載せない(記録にだけ残す)</td></tr>
+</tbody></table></div>
+<p>日本語の文は API の側で作ります。文言を直しても、薦める豆は変わりません。</p>
+
+<h2>思い出す</h2>
+<div class="quiz" data-order data-explain="JSON の形を確かめ、決まりを確かめ、薦め、記録し、返事にします。推薦部品が働くのは2番目と3番目です。">
+<p>リクエストが届いた後の順に押してください。上は見ずに答えます。</p>
+<div class="choices">
+<button data-place="3">recommend を呼ぶ</button>
+<button data-place="5">RecommendationOut を作る</button>
+<button data-place="1">OrderIn に読み込む</button>
+<button data-place="4">journal に記録する</button>
+<button data-place="2">Order を作る</button>
+</div></div>
+<div class="quiz" data-answer="2" data-explain="900は整数なので、形としては正しく、OrderIn を通ります。選択肢の800、1,000、1,200、2,000円にないため、Order が断ります。recommend は呼ばれず、記録も残りません。">
+<p>予算に900を送りました。どこで止まりますか。</p>
+<div class="choices">
+<button>OrderIn に読み込む時</button>
+<button>Order を組み立てる時</button>
+<button>recommend が選ぶ時</button>
+<button>返事を組み立てる時</button>
+</div></div>
+<div class="quiz" data-answer="4" data-explain="fit_count は、もう Recommendation に入っています。足りないのは出口だけなので、main.py の RecommendationOut に項目を足し、値を詰めます。推薦部品は変えません。">
+<p>「合う」豆の数を API の返事にも載せます。どこを直しますか。</p>
+<div class="choices">
+<button>order.py の Order</button>
+<button>main.py の OrderIn</button>
+<button>engine.py の recommend</button>
+<button>main.py の RecommendationOut</button>
+</div></div>
+
+<h2>API なしで呼んでみる</h2>
+<p>推薦部品は単独で動きます。<code>backend</code> フォルダーで <code>uv run python</code> を開き、貼り付けてください。</p>
+<pre><code id="try">from pathlib import Path
+from coffee_recommender import Aroma, Flavor, Order, Taste, load_beans, recommend
+
+beans = load_beans(Path("../data/beans.json"))
+order = Order(
+    taste=Taste.BITTER_RICH,
+    aromas=frozenset({Aroma.NUTTY}),
+    dislikes=frozenset({Flavor.SPICY}),
+    budget=1000,
+)
+print([(p.bean.name, p.role.value) for p in recommend(beans, order).picks])</code></pre>
+<p>レッスン1と同じ3件が出ます。次に <code>1000</code> を <code>900</code> に変え、<code>ValueError</code> になることを確かめてください。豆を足す前の試算にも、同じ方法が使えます。</p>
+
+<footer>
+<p><strong>次に読むもの:</strong> <a href="../../../backend/src/coffee_app/main.py">main.py</a> の <code>to_order</code> と <code>recommendation</code>。このレッスンの実物です。復習には<a href="../reference/recommender-interface.html">呼び出しの早見表</a>を使ってください。</p>
+<p>分からない点は、Claude にそのまま聞いてください。「この検査はなぜ推薦部品の側にあるのか」のような質問にも答えます。</p>
+<p class="note">値は、2027年1月2日に実際のコードを動かして確かめました。</p>
+</footer>
+</body>
+</html>

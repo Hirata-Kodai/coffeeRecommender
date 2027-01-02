@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推薦の規則 早見表</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<h1>推薦の規則 早見表</h1>
+<p class="note">学ぶ時は<a href="../lessons/0001-from-answers-to-three-beans.html">レッスン1</a>。元の規則は<a href="../../spec.md">仕様書</a>、コードは <code>engine.py</code>。</p>
+
+<h2>1　外す</h2>
+<div class="scroll"><table>
+<thead><tr><th>条件</th><th>台に戻せるか</th></tr></thead>
+<tbody>
+<tr><td class="wrap">売り切れ、または10項目がすべて0点</td><td>戻せない</td></tr>
+<tr><td class="wrap">100g価格が予算を超える(ちょうどは残る)</td><td>戻せる</td></tr>
+<tr><td class="wrap">苦手なものが2点(1点は残る)</td><td>戻せる</td></tr>
+</tbody></table></div>
+
+<h2>2　並べる</h2>
+<p>豆の位置は、縦が(苦味 − 酸味)÷ 2、横が(ライト − コク)÷ 2。両方とも0点の軸は「記載なし」で、真ん中ではありません。</p>
+<div class="scroll"><table>
+<thead><tr><th>軸ごとの近さ</th><th>区画を選んだ人</th><th>真ん中を選んだ人</th></tr></thead>
+<tbody>
+<tr><td>近い</td><td>同じ側</td><td>真ん中からの差が0.5以下</td></tr>
+<tr><td>少し離れている</td><td>豆が0か、記載なし</td><td>差が0.5より大きいか、記載なし</td></tr>
+<tr><td>遠い</td><td>反対側</td><td>なし</td></tr>
+</tbody></table></div>
+<p>両方の軸が近ければ「合う」。片方が近く、もう片方が少し離れていれば「やや合う」。遠い軸があるか、両方とも離れていれば「合わない」。</p>
+<p>上の行から比べ、差がついた行で決まります。「合わない」豆は並べません。</p>
+<div class="scroll"><table>
+<thead><tr><th>順</th><th>比べるもの</th><th>上になる方</th></tr></thead>
+<tbody>
+<tr><td>0</td><td class="wrap">続けての相談(選んだ時だけ)。「苦め」は苦みの点数、「安い」は価格</td><td>苦い、安い</td></tr>
+<tr><td>1</td><td class="wrap">近さ。「合う」か「やや合う」か</td><td>合う</td></tr>
+<tr><td>2</td><td class="wrap">苦手なものの点数の合計</td><td>小さい</td></tr>
+<tr><td>3</td><td class="wrap">好きな香りの点数の合計(「おまかせ」では差がつかない)</td><td>大きい</td></tr>
+<tr><td>4</td><td class="wrap">100g価格。「お手頃な方から」か「高めの方から」かで向きが変わる</td><td>好みの方</td></tr>
+<tr><td>5</td><td>表の番号</td><td>小さい</td></tr>
+</tbody></table></div>
+
+<h2>3　選ぶ</h2>
+<ol>
+<li>上から2件を、味の近い豆として選ぶ。</li>
+<li>寄り道を1件選ぶ。口当たりだけが違う区画を先に探し、なければ味が反対の区画を探す。苦手なものに1点でも触れている豆は選ばない。</li>
+<li>寄り道がなければ、並びの3番目を選ぶ。それもなければ、ある分だけ薦める。</li>
+</ol>
+<div class="scroll"><table>
+<thead><tr><th></th><th>どっしり</th><th>さらっと</th></tr></thead>
+<tbody>
+<tr><th>苦い</th><td>濃いビターチョコ</td><td>香ばしい麦茶</td></tr>
+<tr><th>すっぱい</th><td>濃いベリージュース</td><td>レモンティー</td></tr>
+</tbody></table></div>
+<p>真ん中を選んだ人には、寄り道がありません。</p>
+<p>「よく分からない」では、好きな香りの点数を近さの代わりに使います。香りも「おまかせ」なら、主な特徴が重ならない豆を、価格の好みの順に3件選びます。</p>
+
+<h2>用語</h2>
+<div class="scroll"><table>
+<tbody>
+<tr><th>点数</th><td class="wrap">2は主な特徴、1は少し触れている、0は記載なし</td></tr>
+<tr><th>区画</th><td class="wrap">地図を縦横で4つに分けた場所</td></tr>
+<tr><th>近い豆</th><td class="wrap">「合う」か「やや合う」の豆</td></tr>
+<tr><th>隣の区画</th><td class="wrap">縦か横のどちらか一方だけが反対の区画</td></tr>
+<tr><th>寄り道</th><td class="wrap">隣の区画にある、近くない豆</td></tr>
+</tbody></table></div>
+<p class="note">並べ方の「差がついたところで決まる」仕組みは、<a href="https://docs.python.org/ja/3/howto/sorting.html#decorate-sort-undecorate">Python 公式の説明</a>を参照。</p>
+</body>
+</html>

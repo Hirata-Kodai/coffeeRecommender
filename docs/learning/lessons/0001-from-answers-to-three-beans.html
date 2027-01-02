@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 答えから3件が決まるまで</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+<header>
+<p class="note">推薦ロジック　レッスン1</p>
+<h1>答えから3件が決まるまで</h1>
+<p class="lead">読み終えると、点数表を見て、薦められる3件を自分で言い当てられます。</p>
+</header>
+
+<p>推薦は<strong>外す、並べる、選ぶ</strong>の3段階です。お客様が次のように答えたとして、順に追います。豆はすべて実際の表のものです。</p>
+<p class="answers">地図は<strong>濃いビターチョコ</strong>、好きな香りは<strong>ナッツやチョコ</strong>、苦手なものは<strong>スパイスや、発酵した香り</strong>、予算は<strong>1,000円まで</strong>で<strong>お手頃な方から</strong></p>
+
+<h2>1　外す</h2>
+<p>48件から、条件に合わない豆を外します。</p>
+<div class="scroll"><table>
+<thead><tr><th>外す豆</th><th class="n">残り</th></tr></thead>
+<tbody>
+<tr><td class="wrap">売り切れの豆と、味の記載がない豆</td><td class="n">42件</td></tr>
+<tr><td class="wrap">100gが1,000円を超える豆</td><td class="n">24件</td></tr>
+<tr><td class="wrap">スパイスや発酵が<strong>2点</strong>の豆(マンデリンG1セブンスターなど3件)</td><td class="n">21件</td></tr>
+</tbody></table></div>
+<p>苦手なものが<strong>1点</strong>の豆は外れません。次の段階で後ろに回ります。点数は、2が「主な特徴」、1が「少し触れている」、0が「記載なし」です。</p>
+
+<h2>2　並べる</h2>
+<p>まず、豆が地図のどこにあるかを点数から決めます。</p>
+<p class="answers">縦 =(苦味 − 酸味)÷ 2　　横 =(ライト − コク)÷ 2</p>
+<p>「濃いビターチョコ」は、縦がプラス(苦い)で、横がマイナス(どっしり)の区画です。縦も横も同じ側なら「合う」、片方だけ同じ側で、もう片方が0か記載なしなら「やや合う」です。反対側の軸が1つでもあれば「合わない」になり、並びません。</p>
+<p>「合う」と「やや合う」は合わせて12件です。左の列から順に比べ、<span class="key">差がついた列</span>で順位が決まると、それより右の列は見ません。</p>
+<figure style="margin:0"><div class="scroll"><table>
+<thead><tr><th>順位</th><th>豆</th><th class="n">縦</th><th class="n">横</th><th class="n">① 近さ</th><th class="n">② 苦手</th><th class="n">③ 香り</th><th class="n">④ 100g価格</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ハウスブレンド</td><td class="n">+1</td><td class="n">−1</td><td class="n">合う</td><td class="n">0</td><td class="n">0</td><td class="n key">253円</td></tr>
+<tr><td>2</td><td>ブレンド コクの極み</td><td class="n">+1</td><td class="n">−1</td><td class="n">合う</td><td class="n">0</td><td class="n">0</td><td class="n key">333円</td></tr>
+<tr><td>3</td><td>気品あるブレンド</td><td class="n">+0.5</td><td class="n">−1</td><td class="n">合う</td><td class="n">0</td><td class="n">0</td><td class="n key">830円</td></tr>
+<tr><td>7</td><td>ブラジル サントス</td><td class="n">0</td><td class="n">−0.5</td><td class="n key">やや合う</td><td class="n">0</td><td class="n key">2</td><td class="n">624円</td></tr>
+<tr><td>9</td><td>小平ブレンド</td><td class="n">+1</td><td class="n">記載なし</td><td class="n key">やや合う</td><td class="n">0</td><td class="n key">0</td><td class="n">565円</td></tr>
+</tbody></table></div>
+<figcaption>4〜6位、8位、10〜12位は省きました。② は小さい方、③ は大きい方が上です。④ は「お手頃な方から」なら安い方、「高めの方から」なら高い方が上です。</figcaption></figure>
+<p>サントスは好きな香りが2点で、気品あるブレンドより206円安いのに、下になります。① で差がついた時点で決まり、香りや価格までたどり着かないからです。辞書で単語を1文字目から比べるのと同じで、Python では<a href="https://docs.python.org/ja/3/howto/sorting.html#decorate-sort-undecorate">タプルをこの「辞書式順序」で比べます</a>。</p>
+
+<div class="quiz" data-order data-explain="バウー農園は香りが1点でいちばん低いのに1位です。①で、ほかの3件が「やや合う」なのに対して「合う」だからです。残りは香りがどれも2点なので、④の安い順になります。">
+<p>上の順から押してください。地図はレモンティー(縦がマイナス、横がプラス)、好きな香りは花やレモン、苦手なものは特になし、予算は1,000円までで「お手頃な方から」です。</p>
+<div class="choices">
+<button data-place="4">エチオピア ゲイシャ種　縦−0.5　横は記載なし　香り2　887円</button>
+<button data-place="2">ケニア マサイ 浅煎り　縦−0.5　横は記載なし　香り2　824円</button>
+<button data-place="1">ブラジル バウー農園　縦−1　横+0.5　香り1　756円</button>
+<button data-place="3">エチオピア シャキッソ ハニー　縦−0.5　横は記載なし　香り2　864円</button>
+</div></div>
+
+<h2>3　選ぶ</h2>
+<p>上から2件を「味の近い豆」として選びます。3件目は<strong>寄り道</strong>で、<strong>隣の区画</strong>から選びます。苦手なものに1点でも触れている豆は選びません。</p>
+<p>隣の区画は2つあり、次の順に探します。</p>
+<ol>
+<li>口当たりだけが違う区画。今回は「香ばしい麦茶」</li>
+<li>味が反対の区画。今回は「濃いベリージュース」</li>
+</ol>
+<p>予算内に「香ばしい麦茶」の豆はありません。そこで「濃いベリージュース」を見ると、縦も横も−0.5のtakechiyoブレンドが見つかります。斜め向かいの「レモンティー」は、両方とも反対なので探しません。</p>
+<p class="answers">おすすめは、<strong>ハウスブレンド</strong>、<strong>ブレンド コクの極み</strong>、寄り道の<strong>takechiyoブレンド</strong></p>
+<p>寄り道が見つからなければ、3件目も近い豆から選びます。「合わない」豆では埋めません。</p>
+
+<h2>豆を足す時に使う</h2>
+<p>規則が分かると、足すべき豆の点数と価格を逆算できます。</p>
+<div class="quiz" data-answer="3" data-explain="苦味1点で縦が+0.5、ライト1点で横が+0.5になり、麦茶の区画に入ります。近さで先に決まるので、950円でも565円の小平ブレンドより上です。口当たりの記載がない豆は「やや合う」止まり、コクの豆は反対側、1,050円では予算で外れます。">
+<p>「香ばしい麦茶、1,000円まで」では、いま「合う」豆が0件です。どの豆を足すと「合う」になりますか。</p>
+<div class="choices">
+<button>苦味2点、ライト0点、コク0点、550円の豆</button>
+<button>苦味2点、ライト0点、コク1点、550円の豆</button>
+<button>苦味1点、ライト1点、コク0点、950円の豆</button>
+<button>苦味2点、ライト2点、コク0点、1,050円の豆</button>
+</div></div>
+<div class="quiz" data-answer="3" data-explain="コクが1点あると横が−0.5になり、「やや合う」から「合う」に上がります。「合う」の中は価格で決まり、253円と333円の次、830円の前に入ります。コクの1点だけで9位から3位になります。">
+<p>最初の例で、小平ブレンドのコクが1点だったら何位ですか。</p>
+<div class="choices"><button>1位</button><button>2位</button><button>3位</button><button>4位</button></div></div>
+
+<footer>
+<p><strong>次に読むもの:</strong> <a href="../../spec.md">仕様書</a>の「好みの判定」。規則の一次資料です。復習には<a href="../reference/ranking-rules.html">規則の早見表</a>を使ってください。</p>
+<p><strong>次のレッスン:</strong> <a href="0002-calling-the-recommender-from-the-api.html">2 API から推薦部品を呼ぶ</a></p>
+<p><strong>確かめる:</strong> アプリで同じ答えを選び、3件が一致するか見てください。</p>
+<p>分からない点は、Claude にそのまま聞いてください。「なぜこの豆が2位なのか」のような質問にも答えます。</p>
+<p class="note">点数と価格は2027年1月1日時点の表によります。</p>
+</footer>
+</body>
+</html>

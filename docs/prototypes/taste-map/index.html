@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>味の地図 試作</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --bg: #6d3820; --fg: #fbf5e6; --panel: #fbf5e6; --panel-fg: #2c1a12; --panel-soft: #6b4a36;
+  --btn: #f0d9ae; --btn-fg: #2c1a12; --btn-line: #f0d9ae; --on: #a8322a; --on-fg: #fff; --on-line: #f3c65c; --ring: #f0b429;
+  --qa: #a98474; --qb: #ecc993; --qc: #e3a493; --qd: #f1dd96; --axis: #5a2c17;
+  --head: "Kaisei Tokumin", "Hiragino Mincho ProN", serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 500 16px/1.7 "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:is(button, a, select, summary):focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 10px 20px; background: #1d1f22; color: #fff; font-size: 14px; }
+.tools label { display: flex; align-items: center; gap: 8px; }
+.tools select { min-height: 36px; padding: 0 8px; border: 1px solid #8b949e; border-radius: 6px; background: #2d3034; color: #fff; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 20px 48px; }
+.say { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 20px; }
+.master { flex: none; width: 104px; height: auto; }
+.words { flex: 1; }
+.words { padding: 14px 20px; border-radius: 18px; background: var(--panel); color: var(--panel-fg); }
+h1 { margin: 0; font: 700 24px/1.45 var(--head); word-break: auto-phrase; text-wrap: balance; outline: none; }
+.words p { margin: 4px 0 0; word-break: auto-phrase; }
+h2 { margin: 22px 0 10px; font-size: 17px; }
+.map { display: grid; grid-template-columns: 30px minmax(0, 1fr) 30px; grid-template-rows: auto auto auto; gap: 6px; max-width: 540px; margin: 0 auto; font-weight: 700; line-height: 1.3; }
+.edge { display: flex; align-items: center; justify-content: center; text-align: center; }
+.edge.t, .edge.b { grid-column: 2; }
+.edge.l, .edge.r { writing-mode: vertical-rl; grid-row: 2; }
+.edge.l { grid-column: 1; }
+.edge.r { grid-column: 3; }
+.pad { grid-column: 2; grid-row: 2; position: relative; display: grid; grid-template: 1fr 1fr / 1fr 1fr; aspect-ratio: 1; border-radius: 14px; overflow: hidden; color: #2c1a12; }
+.pad.free { cursor: crosshair; touch-action: none; user-select: none; }
+.zone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 10px; border: 0; color: #2c1a12; text-align: center; }
+.zone b { font-size: 18px; line-height: 1.35; word-break: auto-phrase; }
+.zone small { font-size: 14px; font-weight: 500; line-height: 1.45; word-break: auto-phrase; }
+.free .zone { pointer-events: none; }
+.free .zone { padding: 12px; }
+.free .zone b { font-size: 15px; }
+.free :is(.zA, .zC) { align-items: flex-start; text-align: left; }
+.free :is(.zB, .zD) { align-items: flex-end; text-align: right; }
+.free :is(.zA, .zB) { justify-content: flex-start; }
+.free :is(.zC, .zD) { justify-content: flex-end; }
+.zA { background: var(--qa); } .zB { background: var(--qb); } .zC { background: var(--qc); } .zD { background: var(--qd); }
+button.zone:hover { filter: brightness(1.05); }
+button.zone[aria-pressed="true"] { box-shadow: inset 0 0 0 5px var(--on); }
+button.zone:focus-visible { outline-offset: -8px; outline-color: #1f2328; }
+.one { grid-template: 1fr / 1fr; }
+.line { position: absolute; background: var(--axis); pointer-events: none; }
+.line.h { left: 0; right: 0; top: calc(50% - 2px); height: 4px; }
+.line.v { top: 0; bottom: 0; left: calc(50% - 2px); width: 4px; }
+.dot { position: absolute; width: 34px; height: 34px; margin: -17px; border: 4px solid #fff; border-radius: 50%; background: var(--on); box-shadow: 0 0 0 2px #2c1a12; pointer-events: none; }
+.pad:has(input:focus-visible) .dot { box-shadow: 0 0 0 2px #2c1a12, 0 0 0 7px var(--ring); }
+.pad:has(input:focus-visible) { outline: 3px solid var(--ring); outline-offset: 3px; }
+.result { min-height: 76px; max-width: 540px; margin: 14px auto 0; padding: 10px 16px; border-radius: 10px; background: var(--panel); color: var(--panel-fg); word-break: auto-phrase; }
+.result b { display: block; }
+.error { min-height: 1.7em; margin: 6px 0 0; text-align: center; font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.center { justify-content: center; }
+.btn { min-height: 48px; padding: 8px 14px; word-break: auto-phrase; border: 2px solid var(--btn-line); border-radius: 10px; background: var(--btn); color: var(--btn-fg); font-weight: 700; }
+.btn[aria-pressed="true"], .btn.main { border-color: var(--on-line); background: var(--on); color: var(--on-fg); }
+.btn.quiet { border-color: currentColor; background: none; color: var(--fg); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.nav { margin-top: 26px; }
+dl { display: grid; grid-template-columns: minmax(6em, auto) 1fr; gap: 8px 18px; margin: 0; padding: 18px 20px; border-radius: 12px; background: var(--panel); color: var(--panel-fg); }
+dt { color: var(--panel-soft); } dd { margin: 0; font-weight: 700; }
+pre { overflow-x: auto; padding: 14px; border-radius: 8px; background: #1d1f22; color: #fff; font: 13px/1.6 Menlo, Consolas, monospace; }
+@media (max-width: 480px) {
+  main { padding: 16px 12px 40px; }
+  .master { width: 72px; }
+  h1 { font-size: 20px; }
+  .words { padding: 12px 14px; }
+  .zone { padding: 6px; }
+  .zone b { font-size: 16px; }
+  .map { grid-template-columns: 24px minmax(0, 1fr) 24px; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="tools" id="tools"></div>
+<main>
+<div class="say">
+<svg
+viewBox="0 0 320 350"
+aria-hidden="true"
+class="master"
+>
+<path d="M14 350c2-76 36-104 98-116h96c62 12 96 40 98 116z" fill="#f6f1e6" />
+<path d="M236 240c46 14 68 44 70 110h-52z" fill="#dcd3c1" />
+<path d="M92 238l24-6 44 52 44-52 24 6 16 112H76z" fill="#20483d" />
+<path d="M204 232l24 6 16 112h-40z" opacity=".16" />
+<path d="M132 196h56v42l-28 30-28-30z" fill="#d99f78" />
+<path d="M116 232l44 34 44-34-8-12-36 32-36-32z" fill="#fff" />
+<path d="M160 262l-34-16v34zM160 262l34-16v34z" fill="#a8322a" />
+<circle cx="160" cy="263" r="8" fill="#7c211b" />
+<ellipse cx="86" cy="136" rx="14" ry="21" fill="#d99f78" />
+<ellipse cx="234" cy="136" rx="14" ry="21" fill="#cf946d" />
+<path
+d="M88 112c0-56 30-80 72-80s72 24 72 80c0 66-28 108-72 108s-72-42-72-108z"
+fill="#ecb990"
+/>
+<path
+d="M196 44c26 14 36 38 36 68 0 60-24 102-62 107 34-32 44-110 26-175z"
+fill="#d99f78"
+opacity=".55"
+/>
+<path
+d="M82 124c-10-70 28-106 80-106 54 0 88 38 76 106-10-14-12-34-20-48-32 6-74 0-96-20-8 24-28 34-40 68z"
+fill="#e9e6df"
+/>
+<path d="M200 26c30 16 46 50 38 98-10-14-12-34-20-48z" fill="#c9c5bb" />
+<path
+d="M106 108q16-11 34-3M180 105q18-8 34 3"
+fill="none"
+stroke="#c9c5bb"
+stroke-width="8"
+stroke-linecap="round"
+/>
+<path
+d="M112 134q12-9 24 0M184 134q12-9 24 0"
+fill="none"
+stroke="#3a241a"
+stroke-width="5"
+stroke-linecap="round"
+/>
+<g fill="none" stroke="#4a2c1c" stroke-width="4">
+<circle cx="124" cy="133" r="23" />
+<circle cx="196" cy="133" r="23" />
+<path d="M147 130q13-8 26 0M101 129l-13-3M219 129l13-3" />
+</g>
+<path
+d="M160 138q-10 22 2 25"
+fill="none"
+stroke="#b97850"
+stroke-width="4"
+stroke-linecap="round"
+/>
+<path
+d="M160 170c-14-10-36-2-46 14 18 8 36 6 46-4 10 10 28 12 46 4-10-16-32-24-46-14z"
+fill="#f4f1ea"
+/>
+<path
+d="M146 194q14 9 28 0"
+fill="none"
+stroke="#9c5a3c"
+stroke-width="4"
+stroke-linecap="round"
+/>
+</svg>
+<div class="words"><h1 id="head" tabindex="-1"></h1><p id="lead"></p></div>
+</div>
+<div id="stage"></div>
+</main>
+<script>
+const SETTINGS = {
+  map: ["地図", { A: "A 区画を選ぶ", B: "B 点を置く", C: "C 区画の後で点" }],
+  words: ["言葉", { food: "食べ物のたとえ", image: "画像に近い言葉" }],
+};
+const params = new URLSearchParams(location.search);
+const setting = Object.fromEntries(
+  Object.entries(SETTINGS).map(([key, [, options]]) => [key, options[params.get(key)] ? params.get(key) : Object.keys(options)[0]]),
+);
+const testing = params.get("test") === "1";
+
+// x は -1 がコク、+1 がライト。y は -1 が酸味、+1 が苦味。
+const ZONES = [
+  { id: "A", x: -0.5, y: 0.5 },
+  { id: "B", x: 0.5, y: 0.5 },
+  { id: "C", x: -0.5, y: -0.5 },
+  { id: "D", x: 0.5, y: -0.5 },
+];
+const WORDS = {
+  image: {
+    edges: { t: "苦味", b: "酸味", l: "コク", r: "ライト" },
+    zones: {
+      A: ["コクのある苦味", "", "苦味があり、コクもある味です。"],
+      B: ["のどごしの良い苦味", "", "苦味があり、軽く飲める味です。"],
+      C: ["コクのある酸味", "", "酸味があり、コクもある味です。"],
+      D: ["のどごしの良い酸味", "", "酸味があり、軽く飲める味です。"],
+    },
+    taste: ["酸味がはっきり", "酸味がやや強め", "苦味と酸味は同じくらい", "苦味がやや強め", "苦味がはっきり"],
+    body: ["コクがしっかり", "コクがややある", "コクは中くらい", "ややライト", "ライトでのどごしがよい"],
+  },
+  food: {
+    edges: { t: "ビターチョコの苦み", b: "果物のすっぱさ", l: "どっしり", r: "さらっと" },
+    zones: {
+      A: ["濃いビターチョコ", "苦くて、どっしり", "ビターチョコのように苦く、どっしりした味です。"],
+      B: ["香ばしい麦茶", "ほろ苦くて、さらっと", "麦茶のように香ばしくほろ苦く、さらっと飲める味です。"],
+      C: ["濃いベリージュース", "すっぱくて、どっしり", "ベリーのジュースのようにすっぱく、どっしりした味です。"],
+      D: ["レモンティー", "さわやかで、さらっと", "レモンティーのようにさわやかで、さらっと飲める味です。"],
+    },
+    taste: ["レモンのような、きりっとしたすっぱさ", "りんごのような、やさしいすっぱさ", "苦みにもすっぱさにも寄らない味", "パンの耳のような、やさしいほろ苦さ", "ビターチョコのような、はっきりした苦み"],
+    body: ["口当たりはどっしり", "口当たりは少しどっしり", "口当たりは中くらい", "口当たりは少しさらっと", "口当たりはさらっと"],
+  },
+};
+const SIDES = {
+  image: { bitter: "苦味", sour: "酸味", body: "重いコク" },
+  food: { bitter: "ビターチョコのような苦み", sour: "果物のようなすっぱさ", body: "どっしりした濃さ" },
+};
+const AROMAS = {
+  floral_fruity: "花や果物",
+  nutty_cocoa: "ナッツやチョコ",
+  spicy_fermented: "スパイスや、発酵した香り",
+  roasted: "こんがり焼けた香り",
+  citrus_floral: "花やレモン",
+  berry: "ベリーやぶどう",
+  winey: "ワインのような香り",
+};
+const GENERAL = ["floral_fruity", "nutty_cocoa", "spicy_fermented"];
+/** 苦手の質問に出す香り。好きな香りに選んだものと同じ仲間は出さない。 */
+const AVOIDABLE = { floral_fruity: "花や果物の香り", nutty_cocoa: "ナッツやチョコの香り", spicy_fermented: "スパイスや、発酵した香り", roasted: "こんがり焼けた香り" };
+const FAMILY = { citrus_floral: "floral_fruity", berry: "floral_fruity", winey: "spicy_fermented" };
+const AROMAS_BY_SIDE = {
+  bitter: ["nutty_cocoa", "roasted", "spicy_fermented"],
+  sour: ["citrus_floral", "berry", "winey"],
+};
+const BUDGETS = { 800: "800円まで", 1000: "1,000円まで", 1200: "1,200円まで", 2000: "2,000円まで", none: "こだわらない" };
+const PRICES = { low_first: "お手頃な方から", high_first: "高めの方から" };
+
+const $ = (id) => document.getElementById(id);
+const words = () => WORDS[setting.words];
+const level = (v) => (v <= -0.65 ? 0 : v <= -0.25 ? 1 : v < 0.25 ? 2 : v < 0.65 ? 3 : 4);
+const round = (v) => Math.round(v * 10) / 10 + 0;
+const zoneAt = (x, y) => ZONES.find((z) => Math.sign(z.x) === (x < 0 ? -1 : 1) && Math.sign(z.y) === (y < 0 ? -1 : 1));
+
+let step, answer, zoom, actions, keys, began, mapDone, askedTastes;
+
+function restart() {
+  step = "map";
+  answer = { place: null, aromas: null, avoid: null, budget: null, price: null };
+  zoom = null;
+  actions = 0;
+  keys = 0;
+  began = null;
+  mapDone = null;
+  askedTastes = null;
+  render();
+}
+
+function describe(place) {
+  if (place.kind === "unknown") return ["よく分からない", "味は決めずに進みます。"];
+  if (place.kind === "middle") return ["真ん中くらい", `${words().taste[2]}。${words().body[2]}。`];
+  if (place.by === "zone") {
+    const [name, , text] = words().zones[zoneAt(place.x, place.y).id];
+    return [name, text];
+  }
+  return ["置いた場所の味", `${words().taste[level(place.y)]}。${words().body[level(place.x)]}。`];
+}
+
+/** 地図で分かった、苦味か酸味の側。真ん中と「分からない」は null。 */
+function side() {
+  const place = answer.place;
+  if (place.kind !== "point" || level(place.y) === 2) return null;
+  return place.y > 0 ? "bitter" : "sour";
+}
+
+/** 地図で好きと分かった味は、苦手の候補に出さない。 */
+function avoidableTastes() {
+  const { kind, x } = answer.place;
+  const near = side();
+  return [
+    (kind === "unknown" || near === "sour") && "bitter",
+    (kind === "unknown" || near === "bitter") && "sour",
+    (kind === "unknown" || (kind === "point" && level(x) > 2)) && "body",
+  ].filter(Boolean);
+}
+function avoidOptions() {
+  const liked = (answer.aromas ?? []).map((id) => FAMILY[id] ?? id);
+  const names = SIDES[setting.words];
+  return Object.fromEntries([
+    ...avoidableTastes().map((id) => [id, names[id]]),
+    ...Object.entries(AVOIDABLE).filter(([id]) => !liked.includes(id)),
+    ["none", "特になし"],
+  ]);
+}
+
+const STEPS = ["map", "detail", "budget", "done"];
+
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else if (value !== false && value != null) node.setAttribute(key, value);
+  }
+  node.append(...children.filter((c) => c != null));
+  return node;
+}
+const act = (fn) => () => {
+  began ??= performance.now();
+  actions += 1;
+  fn();
+};
+const button = (label, fn, cls = "btn", props = {}) => el("button", { type: "button", class: cls, onclick: act(fn), ...props }, label);
+
+function go(next) {
+  if (step === "map") {
+    forgetUnasked();
+    mapDone = { seconds: (performance.now() - began) / 1000, actions, keys };
+  }
+  step = next;
+  render(true);
+}
+/** 地図を選び直して苦手の候補が変わったら、前の答えを残さない。 */
+function forgetUnasked() {
+  const tastes = avoidableTastes().join();
+  if (tastes !== askedTastes) answer.avoid = null;
+  askedTastes = tastes;
+}
+function back() {
+  if (step === "map") zoom = null;
+  else step = STEPS[STEPS.indexOf(step) - 1];
+  render(true);
+}
+function next(missing) {
+  return () => {
+    const text = missing();
+    if (text) $("error").textContent = text;
+    else go(STEPS[STEPS.indexOf(step) + 1]);
+  };
+}
+const nav = (missing, first) =>
+  el("div", { class: "nav" },
+    el("div", { class: "row center" }, first ? null : button("戻る", back, "btn quiet"), button("これで進む", next(missing), "btn main")),
+    el("p", { class: "error", id: "error", role: "alert" }));
+
+function say(head, lead) {
+  $("head").textContent = head;
+  $("lead").textContent = lead;
+}
+
+function renderMap() {
+  const picking = setting.map === "A" || (setting.map === "C" && !zoom);
+  if (picking) say("どんな味が好きですか。", "いちばん近いものを選んでください。");
+  else if (zoom) say("もう少し細かく選べます。", "点を動かすか、そのまま進んでください。");
+  else say("どんな味が好きですか。", "地図の好きな場所を押してください。");
+
+  const result = el("div", { class: "result", "aria-live": "polite", "aria-atomic": "true" });
+  const showResult = () => {
+    const [name, text] = answer.place ? describe(answer.place) : ["まだ選んでいません", ""];
+    result.replaceChildren(el("b", {}, name), text);
+    document.querySelectorAll("[data-kind]").forEach((b) => b.setAttribute("aria-pressed", answer.place?.kind === b.dataset.kind));
+  };
+  const other = (kind, label) =>
+    button(label, () => { answer.place = { kind }; zoom = null; render(); focusOn(`[data-kind=${kind}]`); }, "btn", { "data-kind": kind, "aria-pressed": "false" });
+
+  $("stage").replaceChildren(
+    picking ? zonePad(showResult) : pointPad(showResult),
+    result,
+    el("div", { class: "row center", style: "margin-top:14px" },
+      zoom ? button("ほかの区画にする", () => { zoom = null; answer.place = null; render(true); }) : null,
+      zoom ? null : other("middle", "真ん中くらい"),
+      zoom ? null : other("unknown", "よく分からない")),
+    nav(() => (answer.place ? "" : "地図か、下のボタンから選んでください。"), true),
+  );
+  showResult();
+}
+
+function frame(edges, pad) {
+  const edge = (at) => el("span", { class: `edge ${at}`, "aria-hidden": "true" }, edges[at]);
+  return el("div", { class: "map" }, edge("t"), edge("l"), pad, edge("r"), edge("b"));
+}
+const zoneText = (id) => {
+  const [name, sub] = words().zones[id];
+  return [el("b", {}, name), sub ? el("small", {}, sub) : null];
+};
+const lines = () => [el("span", { class: "line h" }), el("span", { class: "line v" })];
+
+function zonePad(showResult) {
+  const pad = el("div", { class: "pad", role: "group", "aria-label": "味の地図" });
+  pad.append(...ZONES.map((zone) => {
+    const chosen = answer.place?.kind === "point" && zoneAt(answer.place.x, answer.place.y) === zone;
+    return el("button", {
+      type: "button", class: `zone z${zone.id}`, "aria-pressed": String(chosen),
+      onclick: act(() => {
+        answer.place = { kind: "point", by: "zone", x: zone.x, y: zone.y };
+        if (setting.map === "C") { zoom = zone; render(true); return; }
+        pad.querySelectorAll(".zone").forEach((b) => b.setAttribute("aria-pressed", b.classList.contains(`z${zone.id}`)));
+        showResult();
+      }),
+    }, ...zoneText(zone.id).filter(Boolean));
+  }), ...lines());
+  return frame(words().edges, pad);
+}
+
+function pointPad(showResult) {
+  const range = (value) => (zoom ? (value > 0 ? [0, 1] : [-1, 0]) : [-1, 1]);
+  const [x0, x1] = range(zoom?.x);
+  const [y0, y1] = range(zoom?.y);
+  const clamp = (v, lo, hi) => round(Math.min(hi, Math.max(lo, v)));
+  const { edges, taste, body } = words();
+  const dot = el("span", { class: "dot" });
+  const slider = (axis, label, lo, hi) =>
+    el("input", { class: "sr", type: "range", min: lo, max: hi, step: 0.1, "data-axis": axis, "aria-label": label, onkeydown: onKey, oninput: onInput });
+  const sx = slider("x", `横の位置。${edges.l}から${edges.r}まで`, x0, x1);
+  const sy = slider("y", `縦の位置。${edges.b}から${edges.t}まで`, y0, y1);
+
+  function draw() {
+    const placed = answer.place?.kind === "point";
+    const { x, y } = placed ? answer.place : { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
+    dot.hidden = !placed;
+    dot.style.display = placed ? "" : "none";
+    dot.style.left = `${((x - x0) / (x1 - x0)) * 100}%`;
+    dot.style.top = `${((y1 - y) / (y1 - y0)) * 100}%`;
+    sx.value = x;
+    sy.value = y;
+    sx.setAttribute("aria-valuetext", placed ? body[level(x)] : "まだ置いていません");
+    sy.setAttribute("aria-valuetext", placed ? taste[level(y)] : "まだ置いていません");
+    showResult();
+  }
+  function put(x, y) {
+    answer.place = { kind: "point", by: "point", x: clamp(x, x0, x1), y: clamp(y, y0, y1) };
+    $("error").textContent = "";
+    draw();
+  }
+  function onKey(event) {
+    const move = { ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[event.key];
+    if (!move) return;
+    event.preventDefault();
+    began ??= performance.now();
+    keys += 1;
+    put(Number(sx.value) + move[0], Number(sy.value) + move[1]);
+    (move[0] ? sx : sy).focus();
+  }
+  function onInput() {
+    put(Number(sx.value), Number(sy.value));
+  }
+  function fromPointer(event) {
+    const box = pad.getBoundingClientRect();
+    put(x0 + ((event.clientX - box.left) / box.width) * (x1 - x0), y1 - ((event.clientY - box.top) / box.height) * (y1 - y0));
+  }
+
+  const pad = el("div", {
+    class: `pad free${zoom ? " one" : ""}`, role: "group", "aria-label": "味の地図。矢印キーで点を動かせます",
+    onpointerdown: (event) => { event.preventDefault(); pad.setPointerCapture(event.pointerId); act(() => fromPointer(event))(); },
+    onpointermove: (event) => { if (pad.hasPointerCapture(event.pointerId)) fromPointer(event); },
+  });
+  pad.append(
+    ...(zoom ? [zoom] : ZONES).map((zone) => el("div", { class: `zone z${zone.id}`, "aria-hidden": "true" }, ...zoneText(zone.id).filter(Boolean))),
+    ...(zoom ? [] : lines()), sx, sy, dot);
+  const shown = zoom
+    ? { t: zoom.y > 0 ? edges.t : "ほどほど", b: zoom.y > 0 ? "ほどほど" : edges.b, l: zoom.x > 0 ? "ほどほど" : edges.l, r: zoom.x > 0 ? edges.r : "ほどほど" }
+    : edges;
+  queueMicrotask(draw);
+  return frame(shown, pad);
+}
+
+function choices(title, options, chosen, choose, many) {
+  const box = el("div", { class: "grid", role: "group", "aria-label": title });
+  const picked = (id) => (many ? chosen()?.includes(id) : chosen() === id);
+  const paint = () => [...box.children].forEach((b) => b.setAttribute("aria-pressed", String(!!picked(b.dataset.id))));
+  box.append(...Object.entries(options).map(([id, label]) =>
+    button(label, () => { choose(id); paint(); $("error").textContent = ""; }, "btn", { "data-id": id })));
+  paint();
+  return el("section", {}, el("h2", {}, title), box);
+}
+/** none は「おまかせ」「特になし」。ほかの選択肢と同時には選べない。 */
+const toggle = (list, id) => (id === "none" ? ["none"] : (list ?? []).filter((v) => v !== "none").includes(id)
+  ? list.filter((v) => v !== id) : [...(list ?? []).filter((v) => v !== "none"), id]);
+const pickAromas = (ids) => Object.fromEntries([...ids.map((id) => [id, AROMAS[id]]), ["none", "おまかせ"]]);
+
+const SCREENS = {
+  map: renderMap,
+  detail() {
+    const near = side();
+    const ids = near ? AROMAS_BY_SIDE[near] : GENERAL;
+    answer.aromas = answer.aromas?.filter((id) => id === "none" || ids.includes(id)) ?? null;
+    say(near ? `${near === "bitter" ? "苦み" : "酸味"}のある豆から、もう少し絞りますね。` : "もう少しだけ教えてください。", "どちらも、いくつでも選べます。");
+    const avoid = el("div");
+    const drawAvoid = () => {
+      const options = avoidOptions();
+      answer.avoid = answer.avoid?.filter((id) => options[id]) ?? null;
+      avoid.replaceChildren(choices("苦手なもの", options, () => answer.avoid, (id) => (answer.avoid = toggle(answer.avoid, id)), true));
+    };
+    drawAvoid();
+    $("stage").replaceChildren(
+      choices("好きな香り", pickAromas(ids), () => answer.aromas, (id) => { answer.aromas = toggle(answer.aromas, id); drawAvoid(); }, true),
+      avoid,
+      nav(() => {
+        if (!answer.aromas?.length) return "香りを1つ選んでください。迷ったら「おまかせ」で進めます。";
+        if (!answer.avoid?.length) return "苦手なものも選んでください。なければ「特になし」で進めます。";
+        return "";
+      }));
+  },
+  budget() {
+    say("ご予算はどのくらいですか。", "100gあたりの価格です。");
+    $("stage").replaceChildren(
+      choices("100gの予算", BUDGETS, () => answer.budget, (id) => (answer.budget = id)),
+      choices("味の近さが同じなら", PRICES, () => answer.price, (id) => (answer.price = id)),
+      nav(() => (answer.budget && answer.price ? "" : "予算と、価格の好みを選んでください。")));
+  },
+  done() {
+    say("ありがとうございます。お好みはこうですね。", "試作のため、豆のおすすめは出しません。");
+    const [name, text] = describe(answer.place);
+    const names = { ...AVOIDABLE, ...SIDES[setting.words], none: "特になし" };
+    const rows = [
+      ["味", `${name}。${text}`.replace("置いた場所の味。", "")],
+      ["好きな香り", answer.aromas.map((id) => (id === "none" ? "おまかせ" : AROMAS[id])).join("、")],
+      ["苦手なもの", answer.avoid.map((id) => names[id]).join("、")],
+    ];
+    rows.push(["予算", `${BUDGETS[answer.budget]}、${PRICES[answer.price]}`]);
+    const record = {
+      ...setting, answer,
+      map_seconds: round(mapDone.seconds), map_actions: mapDone.actions, map_keys: mapDone.keys,
+      total_seconds: round((performance.now() - began) / 1000), total_actions: actions, total_keys: keys,
+      screens: STEPS.length - 1,
+    };
+    const raw = JSON.stringify(record, null, 2);
+    const note = el("p", { role: "status" });
+    $("stage").replaceChildren(
+      el("dl", {}, ...rows.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)])),
+      el("div", { class: "row center nav" },
+        el("button", { type: "button", class: "btn quiet", onclick: back }, "戻る"),
+        el("button", { type: "button", class: "btn main", onclick: restart }, "最初から")),
+      el("details", { class: "nav" }, el("summary", {}, "進行役のための記録"),
+        el("button", { type: "button", class: "btn", style: "margin-top:12px", onclick: async () => {
+          try { await navigator.clipboard.writeText(raw); note.textContent = "コピーしました。"; } catch { note.textContent = "コピーできません。下の文を選んでください。"; }
+        } }, "記録をコピー"), note, el("pre", { id: "record", tabindex: "0" }, raw)));
+  },
+};
+
+const focusOn = (selector) => document.querySelector(selector)?.focus();
+function render(moved) {
+  SCREENS[step]();
+  if (moved) {
+    $("head").focus({ preventScroll: true });
+    scrollTo(0, 0);
+  }
+}
+
+if (testing) $("tools").remove();
+else $("tools").append(...Object.entries(SETTINGS).map(([key, [label, options]]) => {
+  const select = el("select", { onchange: () => {
+    setting[key] = select.value;
+    const url = new URL(location.href);
+    url.searchParams.set(key, select.value);
+    try { history.replaceState(null, "", url); } catch {}
+    restart();
+  } }, ...Object.entries(options).map(([id, name]) => el("option", { value: id, ...(setting[key] === id && { selected: "" }) }, name)));
+  return el("label", {}, label, select);
+}));
+restart();
+</script>
+</body>
+</html>

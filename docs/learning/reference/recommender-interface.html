@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推薦部品の呼び出し 早見表</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<h1>推薦部品の呼び出し 早見表</h1>
+<p class="note">学ぶ時は<a href="../lessons/0002-calling-the-recommender-from-the-api.html">レッスン2</a>。中の規則は<a href="ranking-rules.html">規則の早見表</a>。</p>
+
+<h2>関数</h2>
+<div class="scroll"><table>
+<thead><tr><th>関数</th><th>返すもの</th><th>呼ぶ API</th></tr></thead>
+<tbody>
+<tr><td><code>recommend(beans, order)</code></td><td class="wrap"><code>Recommendation</code>。薦める豆と、その周りの情報</td><td class="wrap"><code>/api/recommendation</code><br><code>/api/words</code>(結果の場面)</td></tr>
+<tr><td><code>lay_table(beans, order)</code></td><td class="wrap"><code>Table</code>。質問の途中で台に並べる豆と、下げた豆</td><td class="wrap"><code>/api/table</code><br><code>/api/words</code>(質問の場面)</td></tr>
+<tr><td><code>tweaks_for(taste, dislikes)</code></td><td class="wrap">選べる「続けての相談」</td><td class="wrap"><code>/api/recommendation</code></td></tr>
+<tr><td><code>avoidable_tastes(taste)</code></td><td class="wrap">苦手の候補に出す味</td><td class="wrap"><code>/api/menu</code></td></tr>
+<tr><td><code>load_beans(path)</code></td><td class="wrap">豆の表</td><td class="wrap">起動時に1回</td></tr>
+</tbody></table></div>
+
+<h2>渡すもの: <code>Order</code></h2>
+<div class="scroll"><table>
+<thead><tr><th>項目</th><th>意味</th><th>決まり</th></tr></thead>
+<tbody>
+<tr><td><code>taste</code></td><td class="wrap">地図の答え <code>Taste</code>。4つの区画、<code>MIDDLE</code>、<code>UNKNOWN</code></td><td class="wrap">6つのどれか</td></tr>
+<tr><td><code>aromas</code></td><td class="wrap">好きな香り。空なら「おまかせ」</td><td class="wrap">地図で選んだ側に出す香りだけ</td></tr>
+<tr><td><code>budget</code></td><td class="wrap">100gの予算。<code>None</code> なら「こだわらない」</td><td class="wrap">800、1000、1200、2000のどれか</td></tr>
+<tr><td><code>dislikes</code></td><td class="wrap">苦手な味と香り。空なら「特になし」</td><td class="wrap">地図で好きな側の味、好きな香りと重ならない</td></tr>
+<tr><td><code>waivers</code></td><td class="wrap">台に戻した豆と、外す条件</td><td class="wrap">なし</td></tr>
+<tr><td><code>tweak</code></td><td class="wrap">続けての相談</td><td class="wrap">苦い側を選んだか、苦みが苦手なら「苦め」は不可</td></tr>
+<tr><td><code>price_order</code></td><td class="wrap">価格の好み。安い方からか、高い方からか</td><td class="wrap">省くと安い方から</td></tr>
+</tbody></table></div>
+<p>決まりを破ると <code>ValueError</code>。API はこれを 422 に変えます。</p>
+
+<h2>返るもの: <code>Recommendation</code></h2>
+<div class="scroll"><table>
+<thead><tr><th>項目</th><th>意味</th><th>API の返事</th></tr></thead>
+<tbody>
+<tr><td><code>picks</code></td><td class="wrap">薦める豆と役割</td><td>載せる</td></tr>
+<tr><td><code>lowered</code></td><td class="wrap">下げた豆と理由</td><td>載せる</td></tr>
+<tr><td><code>waiting</code></td><td class="wrap">台に戻したが、おすすめに入らなかった豆</td><td>載せる</td></tr>
+<tr><td><code>relaxations</code></td><td class="wrap">緩めると豆が増える条件</td><td>文にして載せる</td></tr>
+<tr><td><code>fit_count</code><br><code>partial_fit_count</code></td><td class="wrap">「合う」「やや合う」豆の数</td><td>載せない(記録用)</td></tr>
+<tr><td><code>tweak_changed_picks</code></td><td class="wrap">続けての相談で3件が変わったか</td><td>載せない(マスターの言葉用)</td></tr>
+</tbody></table></div>
+
+<h2>どこを直すか</h2>
+<div class="scroll"><table>
+<thead><tr><th>変えたいこと</th><th>直す場所</th></tr></thead>
+<tbody>
+<tr><td class="wrap">順位や選び方</td><td><code>engine.py</code></td></tr>
+<tr><td class="wrap">答えの項目や決まり</td><td class="wrap"><code>order.py</code> の <code>Order</code>。項目を足すなら <code>main.py</code> の <code>OrderIn</code> も</td></tr>
+<tr><td class="wrap">返事に載せる項目</td><td><code>main.py</code> の <code>RecommendationOut</code></td></tr>
+<tr><td class="wrap">味の名前や理由の文</td><td><code>labels.py</code></td></tr>
+<tr><td class="wrap">記録に残す項目</td><td><code>journal.py</code></td></tr>
+</tbody></table></div>
+</body>
+</html>
