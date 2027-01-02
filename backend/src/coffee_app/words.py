@@ -245,12 +245,12 @@ def _template(scene: Scene) -> Speech:
 
 def _map_headline(order: Order, table: Table) -> str:
     if order.taste is Taste.UNKNOWN:
-        return f"では、味の違う豆を{len(table.stage)}つ。棚から出してきました。"
+        return f"では、味の違う豆を{len(table.stage)}つ並べますね。"
     if not table.stage:
-        return "そのお味に近い豆が、いま棚にありません。"
+        return "その味に近い豆がありません。"
     name = TASTES[order.taste].name
     place = f"「{name}」のような味" if order.taste.is_zone else "そのあたりのお味"
-    return f"{place}なら、この{len(table.stage)}つ。棚から出してきました。"
+    return f"{place}なら、この{len(table.stage)}つです。"
 
 
 def _lowered_headline(table: Table) -> str:
@@ -286,7 +286,7 @@ def _result_template(order: Order, recommendation: Recommendation) -> Speech:
     elif recommendation.relaxations:
         note = "条件を少し緩めると、お薦めできる豆が増えます。"
     elif len(picks) < 3:
-        note = "ほかに味の合う豆が見つからず、無理には足していません。"
+        note = "ほかに味の合う豆がありませんでした。"
     elif detour:
         note = f"{detour.name}は、少し違う味の寄り道です。"
     elif not order.is_open:
