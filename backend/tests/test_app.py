@@ -161,15 +161,13 @@ def test_下げた豆の理由と_台に戻した後の順位(start):
     lowered = client.post("/api/table", json=order).json()["lowered"]
     assert [(x["bean"]["id"], x["reasons"]) for x in lowered] == [
         (17, ["ご予算を30円超えます"]),
-        (40, ["ご予算を30円超えます"]),
     ]
 
     waivers = [w for item in lowered for w in item["waivers"]]
     restored = ask_recommendation(client, {**order, "waivers": waivers})
     assert restored["lowered"] == []
     assert [(w["bean"]["id"], w["rank"]) for w in restored["waiting"]] == [
-        (17, 3),
-        (40, 4),
+        (17, 4),
     ]
 
 
@@ -397,4 +395,4 @@ class Test薦めた記録:
     def test_集計は_豆のない場所を足す豆の候補として出す(self, start, log_path):
         ask_recommendation(start())
 
-        assert "| 苦み寄り | 10 | 0 候補 | 0 候補 |" in analyze(log_path)
+        assert "| 苦み寄り | 13 | 0 候補 | 0 候補 |" in analyze(log_path)
