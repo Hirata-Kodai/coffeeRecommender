@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Menu, Taste } from "./api";
+import { TileArt } from "./art";
 import type { Action } from "./conversation";
 import { tasteOption } from "./taste";
 
@@ -28,15 +29,14 @@ export function TasteQuestion({ menu, chosen, dispatch }: Props) {
                 aria-pressed={taste === id}
                 onClick={() => setTaste(id)}
               >
-                <strong>{name}</strong>
-                <span>{hint}</span>
+                <TileArt taste={id} />
+                <span className="zone-words">
+                  <strong>{name}</strong>
+                  <span>{hint}</span>
+                </span>
               </button>
             ))}
         </div>
-      </div>
-      <div className="taste-result" aria-live="polite" aria-atomic="true">
-        <strong>{shown?.name ?? "まだ選んでいません"}</strong>
-        {shown && <span>{shown.text}</span>}
       </div>
       <div className="actions">
         {menu.tastes
@@ -52,6 +52,12 @@ export function TasteQuestion({ menu, chosen, dispatch }: Props) {
               {name}
             </button>
           ))}
+      </div>
+      <div className="go">
+        <div className="taste-result" aria-live="polite" aria-atomic="true">
+          <strong>{shown?.name ?? "まだ選んでいません"}</strong>
+          {shown && <span>{shown.text}</span>}
+        </div>
         <button
           type="button"
           className="pill primary"

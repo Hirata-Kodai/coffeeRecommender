@@ -1,6 +1,6 @@
 import type { Recommendation, Role, Tweak } from "./api";
+import { Ground, Jar, ROLE_GROUND, roastColor } from "./art";
 import type { Action } from "./conversation";
-import { Jar, roastColor } from "./drawings";
 import { Lowered, LowerAgain, priceText, shippingText } from "./Stage";
 
 const ROLE_LABELS: Record<Role, string> = {
@@ -23,13 +23,17 @@ export function Result({ result, reasons, tweak, dispatch }: Props) {
       <div className="picks">
         {result.picks.map(({ bean, role }) => (
           <article key={bean.id} className={`pick ${role}`}>
-            <Jar color={roastColor(bean.roast)} width={role === "best" ? 100 : 76} />
-            <div>
-              <span className="role">{ROLE_LABELS[role]}</span>
-              <h2>{bean.name}</h2>
-              <strong>
-                {priceText(bean)}・{bean.taste.join("・")}
-              </strong>
+            <header>
+              <Ground color={ROLE_GROUND[role]} />
+              <div>
+                <span className="role">{ROLE_LABELS[role]}</span>
+                <h2>{bean.name}</h2>
+              </div>
+              <Jar color={roastColor(bean.roast)} width={92} />
+            </header>
+            <div className="about">
+              <strong className="price">{priceText(bean)}</strong>
+              <strong>{bean.taste.join("・")}</strong>
               <small>
                 {bean.shop} / {shippingText(bean)}
               </small>

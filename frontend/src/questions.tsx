@@ -79,7 +79,7 @@ export function DetailQuestion({
         chosen={dislikes}
         choose={setDislikes}
       />
-      <div className="actions">
+      <div className="go">
         <button
           type="button"
           className="pill primary"
@@ -137,7 +137,7 @@ export function BudgetQuestion({
           </button>
         ))}
       </div>
-      <div className="actions">
+      <div className="go">
         <button
           type="button"
           className="pill primary"

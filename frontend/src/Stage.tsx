@@ -1,6 +1,6 @@
 import type { Bean, Lowered as LoweredBean } from "./api";
+import { Jar, roastColor } from "./art";
 import type { Action } from "./conversation";
-import { Jar, roastColor } from "./drawings";
 
 export function priceText(bean: Bean): string {
   if (bean.price_per_100g === null) return "価格不明";
@@ -31,8 +31,7 @@ export function Stage({ beans, dispatch }: { beans: Bean[]; dispatch: Dispatch }
     <ul className="stage" aria-label="台の上の豆">
       {beans.map((bean) => (
         <li key={bean.id}>
-          <Jar color={roastColor(bean.roast)} width={120} />
-          <div className="shadow" />
+          <Jar color={roastColor(bean.roast)} width={132} />
           <strong className="bean-name">{bean.name}</strong>
           <span>{bean.taste.join("・")}</span>
           <strong>{priceText(bean)}</strong>
@@ -52,7 +51,7 @@ export function Lowered({ items, dispatch }: { items: LoweredBean[]; dispatch: D
       <ul>
         {items.map(({ bean, reasons, waivers }) => (
           <li key={bean.id}>
-            <Jar color={roastColor(bean.roast)} width={46} />
+            <Jar color={roastColor(bean.roast)} width={58} />
             <div>
               <strong>
                 {bean.name}　{priceText(bean)}

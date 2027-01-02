@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef } from "react";
 import { fetchMenu, fetchRecommendation, fetchTable, fetchWords, type Menu } from "./api";
 import { Answers } from "./Answers";
+import { InkFilter, Picture } from "./art";
 import {
   type Action,
   type Conversation,
@@ -10,19 +11,11 @@ import {
   type Step,
   start,
 } from "./conversation";
-import { MasterPortrait, type Mood, ShopWall } from "./drawings";
 import { BudgetQuestion, DetailQuestion } from "./questions";
 import { Result } from "./Result";
 import { Lowered, Stage } from "./Stage";
 import { TasteQuestion } from "./TasteMap";
 import { useLoaded } from "./useLoaded";
-
-const MOODS: Record<Step, Mood> = {
-  taste: "smiling",
-  detail: "listening",
-  budget: "thinking",
-  result: "smiling",
-};
 
 const GREETING = {
   headline: "いらっしゃい。どんな味がお好きですか。",
@@ -42,6 +35,7 @@ function Counter({ menu }: { menu: Menu }) {
 
   return (
     <>
+      <InkFilter />
       <header className="top">
         <strong>マスターの豆えらび</strong>
         <span>価格と在庫は{japaneseDate(menu.checked_on)}時点です</span>
@@ -76,7 +70,12 @@ function Scene({ menu, state, step, dispatch }: SceneProps) {
 
   return (
     <>
-      <Speech step={step} headline={speech?.headline} note={speech?.note} />
+      <Speech
+        step={step}
+        headline={speech?.headline}
+        note={speech?.note}
+        picks={speech?.reasons.length}
+      />
       <main>
         <Answers menu={menu} state={state} step={step} dispatch={dispatch} />
         {step === "result" ? (
@@ -150,7 +149,9 @@ function ResultScene({
   );
 }
 
-function Speech({ step, headline, note }: { step: Step; headline?: string; note?: string }) {
+type SpeechProps = { step: Step; headline?: string; note?: string; picks?: number };
+
+function Speech({ step, headline, note, picks = 0 }: SpeechProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   const shownStep = useRef(step);
 
@@ -162,13 +163,9 @@ function Speech({ step, headline, note }: { step: Step; headline?: string; note?
   }, [step]);
 
   return (
-    <section className="counter">
-      <ShopWall />
-      <MasterPortrait mood={MOODS[step]} />
+    <section className={`counter ${step}`}>
+      <Picture step={step} picks={picks} />
       <div className="speech" aria-live="polite" aria-busy={!headline}>
-        <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">
-          <path d="M34 0v34L0 26z" fill="#fbf5e6" />
-        </svg>
         <h1 ref={heading} tabIndex={-1}>
           {headline ?? "そうですね……"}
         </h1>
