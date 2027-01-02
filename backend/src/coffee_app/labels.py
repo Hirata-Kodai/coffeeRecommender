@@ -55,7 +55,7 @@ TASTES = {
     Taste.MIDDLE: TasteLabel(
         "真ん中くらい", "苦みにもすっぱさにも寄らず、口当たりも中くらいの味です。"
     ),
-    Taste.UNKNOWN: TasteLabel("よく分からない", "味は決めずに進みます。"),
+    Taste.UNKNOWN: TasteLabel("よく分からない", "味の違う豆を並べます。"),
 }
 
 FLAVORS = {

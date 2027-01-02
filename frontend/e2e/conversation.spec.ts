@@ -53,20 +53,22 @@ test("3つの画面に答えると、3件を理由付きで薦める", async ({ 
   await done(page);
   await expect(speech(page)).toContainText("「濃いビターチョコ」のような味なら、この4つ");
   await expect(stage(page)).toHaveCount(4);
+  await expect(liked(page, "おまかせ")).toHaveAttribute("aria-pressed", "true");
+  await expect(disliked(page, "特になし")).toHaveAttribute("aria-pressed", "true");
   await liked(page, "ナッツやチョコ").click();
-  await expect(page.getByRole("button", { name: "これでお願いします" })).toBeDisabled();
+  await expect(liked(page, "おまかせ")).toHaveAttribute("aria-pressed", "false");
   await disliked(page, "果物のようなすっぱさ").click();
   await shot(page, "3-detail");
 
   await done(page);
-  await expect(speech(page)).toContainText("考えますね");
+  await expect(speech(page)).toContainText("いまの候補は");
   await press(page, "800円まで");
   await expect(page.getByRole("button", { name: "これでお願いします" })).toBeDisabled();
   await press(page, "お手頃な方から");
   await shot(page, "4-budget");
 
   await done(page);
-  await expect(picks(page)).toHaveText(["ハウスブレンド", "ブレンド コクの極み", "小平ブレンド"]);
+  await expect(picks(page)).toHaveText(["ハウスブレンド", "ブレンド コクの極み", "ブラジル"]);
   await expect(page.getByRole("article").nth(2)).toContainText("味の近いもう一品");
   await expect(page.getByRole("article").nth(0)).toContainText("苦み寄りで、どっしりした豆です");
   await expect(page.getByRole("article").nth(0)).toContainText("「果物のようなすっぱさ」は記載なし");
@@ -141,7 +143,7 @@ test("好きな香りに選んだものと、地図で好きと分かった味�
   await disliked(page, "花や果物の香り").click();
   await liked(page, "ベリーやぶどう").click();
   await expect(disliked(page, "花や果物の香り")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "これでお願いします" })).toBeDisabled();
+  await expect(disliked(page, "特になし")).toHaveAttribute("aria-pressed", "true");
 });
 
 test("地図の答えを変えると、香りと苦手なものを聞き直す", async ({ page }) => {
@@ -158,6 +160,18 @@ test("地図の答えを変えると、香りと苦手なものを聞き直す",
   await expect(liked(page, "ベリーやぶどう")).toBeVisible();
   await answerDetail(page);
   await expect(picks(page)).toHaveCount(3);
+});
+
+test("香りと苦手なものは、何も選ばずに進め、選んだものを外すと元に戻る", async ({ page }) => {
+  await answerTaste(page, "濃いビターチョコ");
+  await disliked(page, "花や果物の香り").click();
+  await disliked(page, "花や果物の香り").click();
+  await expect(disliked(page, "特になし")).toHaveAttribute("aria-pressed", "true");
+  await done(page);
+
+  await expect(page.getByRole("button", { name: /香りと苦手なもの/ })).toContainText(
+    "好き: おまかせ / 苦手: 特になし",
+  );
 });
 
 test("高めの方からを選ぶと、同じ近さの中で高い豆から薦める", async ({ page }) => {
@@ -204,7 +218,7 @@ test("下げた豆を台に戻すと、その豆だけ予算を外して並べ�
 
   await press(page, "気品あるブレンドを台に戻す");
   const restored = page.getByRole("region", { name: "台に戻した豆" });
-  await expect(restored).toContainText("いまの並びで3番目");
+  await expect(restored).toContainText("いまの並びで4番目");
   await shot(page, "7-restored");
 
   await press(page, "気品あるブレンドをもう一度下げる");
@@ -232,7 +246,7 @@ test("おすすめの後に「もう少し苦めがいい」と相談し、最�
 test("「よく分からない」でも、味の違う3件を薦める", async ({ page }) => {
   await page.goto("/");
   await press(page, "よく分からない");
-  await expect(page.getByText("味は決めずに進みます。")).toBeVisible();
+  await expect(page.getByText("味の違う豆を並べます。")).toBeVisible();
   await done(page);
   await expect(disliked(page, "ビターチョコのような苦み")).toBeVisible();
   await expect(disliked(page, "果物のようなすっぱさ")).toBeVisible();

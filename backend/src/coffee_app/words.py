@@ -281,7 +281,7 @@ def _lowered_headline(table: Table) -> str:
     if not table.stage:
         return "苦手なものを外すと、台に豆が残りませんでした。"
     if not table.lowered:
-        return f"では、この{len(table.stage)}つで考えますね。"
+        return f"いまの候補は、この{len(table.stage)}つです。"
     first, *rest = table.lowered
     others = f"など{len(table.lowered)}つ" if rest else ""
     return f"{first.bean.name}{others}は苦手なものに当たるので、いったん下げますね。"

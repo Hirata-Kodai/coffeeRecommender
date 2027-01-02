@@ -9,17 +9,15 @@ type ChoicesProps<Id extends string> = {
   title: string;
   options: { id: Id; label: string }[];
   none: string;
-  /** null はまだ選んでいない。[] は none を選んだ。 */
-  chosen: Id[] | null;
-  choose: (chosen: Id[] | null) => void;
+  /** [] は none を選んでいる。 */
+  chosen: Id[];
+  choose: (chosen: Id[]) => void;
 };
 
 /** いくつでも選べる。none はほかの選択肢と同時には選べない。 */
 function Choices<Id extends string>({ title, options, none, chosen, choose }: ChoicesProps<Id>) {
   function toggle(id: Id) {
-    const rest = (chosen ?? []).filter((other) => other !== id);
-    const next = chosen?.includes(id) ? rest : [...rest, id];
-    choose(next.length ? next : null);
+    choose(chosen.includes(id) ? chosen.filter((other) => other !== id) : [...chosen, id]);
   }
   return (
     <section>
@@ -30,7 +28,7 @@ function Choices<Id extends string>({ title, options, none, chosen, choose }: Ch
             key={id}
             type="button"
             className="option"
-            aria-pressed={chosen?.includes(id) ?? false}
+            aria-pressed={chosen.includes(id)}
             onClick={() => toggle(id)}
           >
             {label}
@@ -39,8 +37,8 @@ function Choices<Id extends string>({ title, options, none, chosen, choose }: Ch
         <button
           type="button"
           className="option"
-          aria-pressed={chosen?.length === 0}
-          onClick={() => choose(chosen?.length === 0 ? null : [])}
+          aria-pressed={chosen.length === 0}
+          onClick={() => choose([])}
         >
           {none}
         </button>
@@ -60,12 +58,11 @@ export function DetailQuestion({
   chosen: DetailAnswer | null;
   dispatch: Dispatch;
 }) {
-  const [aromas, setAromas] = useState(chosen?.aromas ?? null);
-  const [picked, setDislikes] = useState(chosen?.dislikes ?? null);
-  const offered = offeredDislikes(menu, taste, aromas ?? []);
-  // 好きな香りに選び直して候補から消えたものは、答えからも外す。全部消えたら選び直してもらう。
-  const left = picked?.filter((id) => offered.some((d) => d.id === id)) ?? null;
-  const dislikes = picked?.length && !left?.length ? null : left;
+  const [aromas, setAromas] = useState(chosen?.aromas ?? []);
+  const [picked, setDislikes] = useState(chosen?.dislikes ?? []);
+  const offered = offeredDislikes(menu, taste, aromas);
+  // 好きな香りに選び直して候補から消えたものは、答えからも外す。
+  const dislikes = picked.filter((id) => offered.some((d) => d.id === id));
   return (
     <>
       <Choices
@@ -86,16 +83,10 @@ export function DetailQuestion({
         <button
           type="button"
           className="pill primary"
-          disabled={!aromas || !dislikes}
-          onClick={() => {
-            if (aromas && dislikes) {
-              dispatch({ type: "answerDetail", detail: { aromas, dislikes } });
-            }
-          }}
+          onClick={() => dispatch({ type: "answerDetail", detail: { aromas, dislikes } })}
         >
           これでお願いします
         </button>
-        <span>迷ったら「おまかせ」と「特になし」で進めます。</span>
       </div>
     </>
   );
@@ -131,7 +122,7 @@ export function BudgetQuestion({
         ))}
       </div>
       <h2 className="ask" id="price-order-label">
-        味と香りの近さが同じなら
+        価格の好み
       </h2>
       <div className="options two" role="group" aria-labelledby="price-order-label">
         {menu.price_orders.map(({ id, label }) => (

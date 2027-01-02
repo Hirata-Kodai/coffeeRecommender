@@ -153,8 +153,8 @@ main {
 }
 
 .answer.asking {
-  background: var(--wood-dark);
-  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
 }
 
 .answer.waiting {
@@ -425,6 +425,7 @@ main {
   align-items: center;
   text-align: center;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .shadow {
@@ -628,7 +629,7 @@ main {
     font-size: 16px;
   }
   .stage {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .shadow {
     width: 100px;

@@ -48,7 +48,6 @@ export function Answers({ menu, state, step, dispatch }: Props) {
           return (
             <div key={question} className="answer asking" aria-current="step">
               <strong>{TITLES[question]}</strong>
-              <span>いま聞いています</span>
             </div>
           );
         }
