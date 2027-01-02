@@ -1,0 +1,1964 @@
+[
+  {
+    "id": 1,
+    "shop": "ミカローストCoffee",
+    "name": "エチオピア ゲイシャ種",
+    "roast": "浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 1,
+      "rich": 0,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {
+      "sour": [
+        "甘酸っぱい香り"
+      ],
+      "fruity": [
+        "フルーツ",
+        "柑橘系"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/mikaroastcoffee/mroast-ethiopiageisha/",
+    "price": 887,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 2,
+    "shop": "ファーマーズパッション",
+    "name": "ネパール ナチュラル×ライト",
+    "roast": "浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 2,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 2
+    },
+    "evidence": {
+      "light": [
+        "軽やか",
+        "軽くてすっきり"
+      ],
+      "fruity": [
+        "華やかな香り",
+        "フルーティー",
+        "果実感"
+      ],
+      "sweet": [
+        "やさしい甘さ",
+        "果実の甘さ"
+      ],
+      "clear": [
+        "後味すっきり",
+        "軽やか"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/faspc/10000002/",
+    "price": 2630,
+    "grams": 150,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 3,
+    "shop": "三軒茶屋珈琲redclover",
+    "name": "ニカラグア プラウドレディ",
+    "roast": "中浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 2,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "fruity": [
+        "柑橘系の香り",
+        "チェリーの香り"
+      ],
+      "spicy": [
+        "ワインの香り",
+        "嫌気性発酵"
+      ],
+      "sweet": [
+        "甘味たっぷり",
+        "甘み"
+      ]
+    },
+    "notes": [
+      "citrus_floral",
+      "berry",
+      "winey"
+    ],
+    "url": "https://item.rakuten.co.jp/sancha-redclover/compass1696678542/",
+    "price": 996,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 4,
+    "shop": "GOLD CASTLE COFFEE",
+    "name": "エチオピア産ゲイシャ G1",
+    "roast": "中浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 1
+    },
+    "evidence": {
+      "fruity": [
+        "ジャスミン",
+        "フローラル",
+        "華やかな香り"
+      ],
+      "clear": [
+        "爽やかな味わい"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/gc-coffee/011/",
+    "price": 2680,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 5,
+    "shop": "ヒロコーヒー",
+    "name": "ブラジル バウー農園",
+    "roast": "中浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 2,
+      "rich": 0,
+      "light": 1,
+      "fruity": 1,
+      "nutty": 2,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 2
+    },
+    "evidence": {
+      "sour": [
+        "明るい酸味",
+        "オレンジの酸味"
+      ],
+      "light": [
+        "ライトボディ"
+      ],
+      "fruity": [
+        "オレンジ"
+      ],
+      "nutty": [
+        "ミルクチョコレート",
+        "スイートナッツ",
+        "ローストアーモンド"
+      ],
+      "sweet": [
+        "滑らかな甘さ",
+        "バニラ",
+        "ブラウンシュガー"
+      ],
+      "clear": [
+        "すっきり",
+        "軽やか"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/hirocoffee/cpc-04/",
+    "price": 756,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 6,
+    "shop": "ゴールド珈琲",
+    "name": "モカスペシャル",
+    "roast": "浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 1,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {
+      "fruity": [
+        "華やかな香り"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/goldcoffee/100734/",
+    "price": 1296,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 7,
+    "shop": "ヒロコーヒー",
+    "name": "エチオピア シャキッソ ハニー",
+    "roast": "浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 1,
+      "rich": 0,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 1,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 1
+    },
+    "evidence": {
+      "sour": [
+        "みかんやシトラスの酸味"
+      ],
+      "fruity": [
+        "ストロベリー",
+        "シトラス",
+        "メロン"
+      ],
+      "spicy": [
+        "スパイス"
+      ],
+      "clear": [
+        "みずみずしさ"
+      ]
+    },
+    "notes": [
+      "citrus_floral",
+      "berry"
+    ],
+    "url": "https://item.rakuten.co.jp/hirocoffee/ethiopia_shakisso/",
+    "price": 864,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 8,
+    "shop": "TOKYO COFFEE",
+    "name": "El Guapoブレンド",
+    "roast": "中浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 2,
+      "rich": 0,
+      "light": 2,
+      "fruity": 2,
+      "nutty": 2,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 2
+    },
+    "evidence": {
+      "sour": [
+        "上品な酸味",
+        "フルーティーな酸味"
+      ],
+      "light": [
+        "あっさり",
+        "軽い口当たり"
+      ],
+      "fruity": [
+        "ベリー系",
+        "フルーティー"
+      ],
+      "nutty": [
+        "チョコレート",
+        "ナッツ"
+      ],
+      "sweet": [
+        "甘味",
+        "まろやかさ"
+      ],
+      "clear": [
+        "あっさり",
+        "さっぱり"
+      ]
+    },
+    "notes": [
+      "berry"
+    ],
+    "url": "https://item.rakuten.co.jp/tokyocoffee/elgu200/",
+    "price": 2240,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 9,
+    "shop": "MIインターナショナル",
+    "name": "セイロンコーヒー",
+    "roast": "浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {},
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/miinternational/19/",
+    "price": 1600,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": false,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 10,
+    "shop": "スペシャルティコーヒー蒼",
+    "name": "エスメラルダ農園 ゲイシャ",
+    "roast": "浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {},
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/speciltycoffeesoh/geisha2021w/",
+    "price": 21580,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 11,
+    "shop": "ヒロコーヒー",
+    "name": "コスタリカ アキアレス農園",
+    "roast": "中",
+    "scores": {
+      "bitter": 0,
+      "sour": 2,
+      "rich": 1,
+      "light": 1,
+      "fruity": 2,
+      "nutty": 2,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "sour": [
+        "リンゴのような酸",
+        "あんずの酸味"
+      ],
+      "rich": [
+        "ミディアムボディ"
+      ],
+      "light": [
+        "ミディアムボディ"
+      ],
+      "fruity": [
+        "リンゴ",
+        "あんず",
+        "オレンジピール"
+      ],
+      "nutty": [
+        "キャラメル",
+        "ローストアーモンド"
+      ],
+      "sweet": [
+        "蜂蜜",
+        "マイルド",
+        "ブラウンシュガー"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/hirocoffee/st-06-100/",
+    "price": 864,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 12,
+    "shop": "Mirai Seeds",
+    "name": "CLASSIC BLEND",
+    "roast": "中",
+    "scores": {
+      "bitter": 0,
+      "sour": 1,
+      "rich": 1,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 2,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "sour": [
+        "ほどよい酸味"
+      ],
+      "rich": [
+        "コクは中程度"
+      ],
+      "fruity": [
+        "フルーティ",
+        "フローラル",
+        "花のような香り"
+      ],
+      "nutty": [
+        "ナッティ",
+        "ヘーゼルナッツ"
+      ],
+      "sweet": [
+        "やわらかな甘さ",
+        "まろやか"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/miraiseeds/classic500/",
+    "price": 2440,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 13,
+    "shop": "ロクメイコーヒー",
+    "name": "ロクメイブレンド",
+    "roast": "中",
+    "scores": {
+      "bitter": 1,
+      "sour": 1,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "苦味と酸味のバランス"
+      ],
+      "sour": [
+        "苦味と酸味のバランス"
+      ],
+      "sweet": [
+        "バランス・飲みやすい等"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/rokumei-coffee/rcob-rokumei/",
+    "price": 1680,
+    "grams": 150,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 14,
+    "shop": "珈琲丸",
+    "name": "ウガンダ ハーベストムーン",
+    "roast": "中",
+    "scores": {
+      "bitter": 0,
+      "sour": 2,
+      "rich": 1,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 2
+    },
+    "evidence": {
+      "sour": [
+        "さわやかな酸味",
+        "柔らかな酸味"
+      ],
+      "rich": [
+        "柔らかなコク"
+      ],
+      "fruity": [
+        "柑橘系",
+        "オレンジ"
+      ],
+      "sweet": [
+        "甘味",
+        "甘い香り"
+      ],
+      "clear": [
+        "さわやかな後味",
+        "さわやかな酸味"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/coffee-maru/uganda_01/",
+    "price": 1700,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 15,
+    "shop": "横浜元町珈琲",
+    "name": "コロンビア ロドリゴ・サンチェス",
+    "roast": "中",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 0
+    },
+    "evidence": {
+      "sweet": [
+        "マイルド"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/motomachicoffee/colombia-narinyo-samaniego100/",
+    "price": 1045,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": false,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 16,
+    "shop": "旭川北珈館",
+    "name": "デカフェ コロンビア",
+    "roast": "中",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "sweet": [
+        "マイルドさ",
+        "甘さ"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/hokkoukan/819498/",
+    "price": 980,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": false,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 17,
+    "shop": "SurpriseCoffee",
+    "name": "気品あるブレンド",
+    "roast": "中〜中深",
+    "scores": {
+      "bitter": 1,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "ほろ苦さ"
+      ],
+      "rich": [
+        "リッチなコク"
+      ],
+      "fruity": [
+        "フルーティー",
+        "フルーツ感"
+      ],
+      "sweet": [
+        "甘さ",
+        "甘み"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/mellowcoffee/009/",
+    "price": 1660,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 18,
+    "shop": "Coffee&Beans takechiyo",
+    "name": "takechiyoブレンド",
+    "roast": "中深",
+    "scores": {
+      "bitter": 0,
+      "sour": 1,
+      "rich": 1,
+      "light": 0,
+      "fruity": 1,
+      "nutty": 2,
+      "spicy": 0,
+      "roasted": 1,
+      "sweet": 1,
+      "clear": 1
+    },
+    "evidence": {
+      "sour": [
+        "酸味"
+      ],
+      "rich": [
+        "柔らかなコク"
+      ],
+      "fruity": [
+        "フルーティー"
+      ],
+      "nutty": [
+        "ナッツ",
+        "ナッツのような香ばしさ"
+      ],
+      "roasted": [
+        "香ばしいアロマ"
+      ],
+      "sweet": [
+        "柔らかなコク"
+      ],
+      "clear": [
+        "クリア"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/takechiyo/01-01/",
+    "price": 680,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 19,
+    "shop": "葉山 inuit coffee roaster",
+    "name": "タンザニア ンゴロンゴロ",
+    "roast": "中深",
+    "scores": {
+      "bitter": 0,
+      "sour": 1,
+      "rich": 1,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 1,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 0
+    },
+    "evidence": {
+      "sour": [
+        "ほどよい酸味"
+      ],
+      "rich": [
+        "ほどよいコク"
+      ],
+      "fruity": [
+        "オレンジ",
+        "フルーティさ"
+      ],
+      "nutty": [
+        "マカダミア"
+      ],
+      "sweet": [
+        "黒糖の甘さ"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/inuitcoffee/s41/",
+    "price": 2180,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 20,
+    "shop": "uni coffee stand",
+    "name": "ブレンド BOOK",
+    "roast": "中深",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 1,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 1
+    },
+    "evidence": {
+      "rich": [
+        "コク"
+      ],
+      "sweet": [
+        "甘み",
+        "まろやか",
+        "マイルド"
+      ],
+      "clear": [
+        "クリア"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/unicoffee/10000002/",
+    "price": 1980,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 21,
+    "shop": "珈琲丸",
+    "name": "マンデリン スマトラ タイガー",
+    "roast": "深",
+    "scores": {
+      "bitter": 2,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 1,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 1
+    },
+    "evidence": {
+      "bitter": [
+        "力強い苦味",
+        "苦味が強い"
+      ],
+      "rich": [
+        "深いコク",
+        "後口に感じるコク"
+      ],
+      "fruity": [
+        "フルーティ"
+      ],
+      "sweet": [
+        "甘味"
+      ],
+      "clear": [
+        "爽やかさ"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/coffee-maru/mandheling_200/",
+    "price": 1700,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 22,
+    "shop": "SurpriseCoffee",
+    "name": "マンデリン G1",
+    "roast": "深",
+    "scores": {
+      "bitter": 1,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "ほろ苦さ"
+      ],
+      "rich": [
+        "豊かなコク"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/mellowcoffee/052/",
+    "price": 1740,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 23,
+    "shop": "銀河コーヒー",
+    "name": "ビッグマンデリン",
+    "roast": "深",
+    "scores": {
+      "bitter": 2,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "奥行きのある苦味",
+        "苦味を堪能"
+      ],
+      "rich": [
+        "濃厚なコク",
+        "コクを堪能"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/gingacoffee/coffee-gcb035b-200g/",
+    "price": 3360,
+    "grams": 350,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 24,
+    "shop": "珈琲の王国Beans510",
+    "name": "ウルトラ・マンデリン",
+    "roast": "深(推奨)",
+    "scores": {
+      "bitter": 2,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 2,
+      "spicy": 0,
+      "roasted": 2,
+      "sweet": 1,
+      "clear": 1
+    },
+    "evidence": {
+      "bitter": [
+        "力強い苦味",
+        "キリッとした苦味"
+      ],
+      "rich": [
+        "圧倒的なコク",
+        "力強いボディ"
+      ],
+      "nutty": [
+        "ビターチョコ"
+      ],
+      "roasted": [
+        "ビスケットの香ばしさ",
+        "甘く香ばしいアロマ"
+      ],
+      "sweet": [
+        "甘く香ばしい"
+      ],
+      "clear": [
+        "スッキリ"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/beans510/10000345/",
+    "price": 1850,
+    "grams": 160,
+    "grams_estimated": true,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 25,
+    "shop": "DRIP COFFEE FACTORY",
+    "name": "ハウスブレンド",
+    "roast": "深",
+    "scores": {
+      "bitter": 2,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "苦味が際立つ",
+        "ビター"
+      ],
+      "rich": [
+        "コク",
+        "苦味とコクと余韻"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/dripcoffee/house-500-4/",
+    "price": 2530,
+    "grams": 1000,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 26,
+    "shop": "澤井珈琲",
+    "name": "ブレンド コクの極み",
+    "roast": "深",
+    "scores": {
+      "bitter": 2,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "ほろ苦さ"
+      ],
+      "rich": [
+        "濃厚なコク",
+        "豊かなコク"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/sawaicoffee-tea/kiwami500/",
+    "price": 999,
+    "grams": 300,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 27,
+    "shop": "珈琲の王国Beans510",
+    "name": "マンデリンG1セブンスター",
+    "roast": "選択式",
+    "scores": {
+      "bitter": 1,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 2,
+      "spicy": 2,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 1
+    },
+    "evidence": {
+      "bitter": [
+        "ビター"
+      ],
+      "rich": [
+        "濃厚なコク",
+        "フルボディ"
+      ],
+      "fruity": [
+        "フローラル",
+        "熟したフルーツ"
+      ],
+      "nutty": [
+        "ダークチョコ",
+        "カカオ",
+        "キャラメルナッツ"
+      ],
+      "spicy": [
+        "アーシー",
+        "スパイシー"
+      ],
+      "sweet": [
+        "芳醇な甘み",
+        "黒糖"
+      ],
+      "clear": [
+        "スッキリ"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/beans510/10000166/",
+    "price": 1600,
+    "grams": 160,
+    "grams_estimated": true,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 28,
+    "shop": "コクテール堂",
+    "name": "小平ブレンド",
+    "roast": "深",
+    "scores": {
+      "bitter": 2,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 2,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "シャープな苦味"
+      ],
+      "roasted": [
+        "スモーキー"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/cocktail-do/101425/",
+    "price": 2825,
+    "grams": 500,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 29,
+    "shop": "京都西陣珈琲",
+    "name": "響 HIBIKI",
+    "roast": "深",
+    "scores": {
+      "bitter": 1,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "苦味"
+      ],
+      "sweet": [
+        "甘さ"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/kn-coffee/hibiki1-5/",
+    "price": 1820,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 30,
+    "shop": "SurpriseCoffee",
+    "name": "ブラジル",
+    "roast": "深〜中深",
+    "scores": {
+      "bitter": 1,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "ほろ苦"
+      ],
+      "sweet": [
+        "甘み"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/mellowcoffee/001/",
+    "price": 1520,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 31,
+    "shop": "タカムラ コーヒー ロースターズ",
+    "name": "ケニア マサイ 浅煎り",
+    "roast": "浅",
+    "scores": {
+      "bitter": 1,
+      "sour": 2,
+      "rich": 0,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 1
+    },
+    "evidence": {
+      "bitter": [
+        "ほろ苦さ"
+      ],
+      "sour": [
+        "活き活きとした酸",
+        "上質な酸"
+      ],
+      "fruity": [
+        "オレンジ",
+        "カシス",
+        "ブラックベリー"
+      ],
+      "sweet": [
+        "甘さ",
+        "甘さのボリューム"
+      ],
+      "clear": [
+        "スッキリ"
+      ]
+    },
+    "notes": [
+      "citrus_floral",
+      "berry"
+    ],
+    "url": "https://item.rakuten.co.jp/coffee-takamura/4993199671464/",
+    "price": 2060,
+    "grams": 250,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 32,
+    "shop": "心斎橋焙煎所",
+    "name": "ブレンド HAPPY",
+    "roast": "浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 0
+    },
+    "evidence": {
+      "fruity": [
+        "フローラル"
+      ],
+      "sweet": [
+        "バランス・飲みやすい等"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/gardenbar-coffeejapan/blend_happy_100/",
+    "price": 1200,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 33,
+    "shop": "えんじん(但馬東洋珈琲)",
+    "name": "Softblend typeE",
+    "roast": "中浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 1,
+      "rich": 0,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "sour": [
+        "優しい酸味"
+      ],
+      "fruity": [
+        "華やかな香り",
+        "華やぐ香り"
+      ],
+      "sweet": [
+        "甘さ",
+        "柔らかな味わい"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/enjin-kannabe/tc-softblendtypee-200/",
+    "price": 2200,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 34,
+    "shop": "Mr.自家焙煎",
+    "name": "マンデリン ポルン",
+    "roast": "浅",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 2,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 0
+    },
+    "evidence": {
+      "rich": [
+        "重厚",
+        "厚み"
+      ],
+      "spicy": [
+        "アーシー",
+        "エキゾチック"
+      ],
+      "sweet": [
+        "甘さ"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/jikabaisen/asapollung/",
+    "price": 1729,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 35,
+    "shop": "TSUJIMOTO coffee",
+    "name": "コロンビア カーニャドゥルセ農園",
+    "roast": "中深",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 1,
+      "nutty": 2,
+      "spicy": 2,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "rich": [
+        "濃厚なコク",
+        "コク"
+      ],
+      "fruity": [
+        "プルーン"
+      ],
+      "nutty": [
+        "チョコレート",
+        "ダークチョコレート"
+      ],
+      "spicy": [
+        "スパイシー",
+        "ジンジャー",
+        "シナモン"
+      ],
+      "sweet": [
+        "奥深い甘み",
+        "奥深い甘さ"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/tsujimoto/src-cstg-200g/",
+    "price": 2073,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 36,
+    "shop": "しげとし珈琲",
+    "name": "ブラジル・マイルド",
+    "roast": "中",
+    "scores": {
+      "bitter": 1,
+      "sour": 1,
+      "rich": 1,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 2,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 1
+    },
+    "evidence": {
+      "bitter": [
+        "苦すぎない"
+      ],
+      "sour": [
+        "酸っぱすぎない"
+      ],
+      "rich": [
+        "ふくよかなコク"
+      ],
+      "nutty": [
+        "ナッツ",
+        "チョコレート"
+      ],
+      "sweet": [
+        "やわらかな甘み",
+        "優しい質感"
+      ],
+      "clear": [
+        "透明感"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/shigecafe/554528/",
+    "price": 1979,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 37,
+    "shop": "しげとし珈琲",
+    "name": "マイルドブレンド",
+    "roast": "中",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "sweet": [
+        "柔らかくて",
+        "マイルド"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/shigecafe/559235/",
+    "price": 1979,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 38,
+    "shop": "丘の上珈琲",
+    "name": "ライトブレンド",
+    "roast": "中",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 2,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 2
+    },
+    "evidence": {
+      "light": [
+        "軽やか",
+        "ライト"
+      ],
+      "sweet": [
+        "バランス・飲みやすい等"
+      ],
+      "clear": [
+        "軽やか",
+        "ライト"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/ko-hi-koubou/10000003/",
+    "price": 2200,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 39,
+    "shop": "fin-coffee",
+    "name": "マンデリン G1",
+    "roast": "中深",
+    "scores": {
+      "bitter": 2,
+      "sour": 0,
+      "rich": 2,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "ビターテイスト"
+      ],
+      "rich": [
+        "しっかりとしたコク",
+        "どっしり"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/fin-coffee/3001/",
+    "price": 1850,
+    "grams": 160,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 40,
+    "shop": "奥州珈琲",
+    "name": "深煎りブラジル",
+    "roast": "深",
+    "scores": {
+      "bitter": 2,
+      "sour": 0,
+      "rich": 1,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "濃厚な苦味",
+        "苦味が広がる"
+      ],
+      "rich": [
+        "コク"
+      ],
+      "sweet": [
+        "甘味",
+        "甘い後味"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/oushu-coffee/fr02-200g/",
+    "price": 830,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 41,
+    "shop": "BUNDY BEANS",
+    "name": "ブラジル グランハ サンフランシスコ",
+    "roast": "深",
+    "scores": {
+      "bitter": 1,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "苦味"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/bundybeans/10000068/",
+    "price": 2052,
+    "grams": 200,
+    "grams_estimated": false,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 42,
+    "shop": "吉備の国珈琲焙煎所",
+    "name": "パナマ エスメラルダ農園 ゲイシャ",
+    "roast": "選択式",
+    "scores": {
+      "bitter": 0,
+      "sour": 1,
+      "rich": 0,
+      "light": 1,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 2,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "sour": [
+        "品の良い酸味"
+      ],
+      "light": [
+        "軽やか"
+      ],
+      "fruity": [
+        "フローラル",
+        "柑橘系",
+        "フルーティ"
+      ],
+      "roasted": [
+        "トースト香",
+        "香ばしい香り"
+      ],
+      "sweet": [
+        "上質な甘み",
+        "甘く"
+      ]
+    },
+    "notes": [
+      "citrus_floral"
+    ],
+    "url": "https://item.rakuten.co.jp/kibinokuni-coffee/a-002/",
+    "price": 9200,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 43,
+    "shop": "DripTrip",
+    "name": "コスタリカ グロリアーナ",
+    "roast": "選択式",
+    "scores": {
+      "bitter": 0,
+      "sour": 2,
+      "rich": 2,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 2
+    },
+    "evidence": {
+      "sour": [
+        "甘酸っぱい",
+        "明るい酸"
+      ],
+      "rich": [
+        "フルボディ",
+        "ボディの強さ"
+      ],
+      "fruity": [
+        "果実感",
+        "洋ナシ",
+        "ブルーベリー"
+      ],
+      "sweet": [
+        "滑らか"
+      ],
+      "clear": [
+        "クリーン",
+        "透明感"
+      ]
+    },
+    "notes": [
+      "berry"
+    ],
+    "url": "https://item.rakuten.co.jp/daisen-coffee/coffee-327-r400g/",
+    "price": 3842,
+    "grams": 320,
+    "grams_estimated": true,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 44,
+    "shop": "DripTrip",
+    "name": "エチオピア アナソラ アナエロビック",
+    "roast": "選択式",
+    "scores": {
+      "bitter": 0,
+      "sour": 1,
+      "rich": 0,
+      "light": 0,
+      "fruity": 2,
+      "nutty": 0,
+      "spicy": 2,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 2
+    },
+    "evidence": {
+      "sour": [
+        "酸味が捉えやすい"
+      ],
+      "fruity": [
+        "レーズン",
+        "プルーン"
+      ],
+      "spicy": [
+        "発酵感",
+        "ラム酒",
+        "シナモン"
+      ],
+      "clear": [
+        "クリーン",
+        "透明感"
+      ]
+    },
+    "notes": [
+      "berry",
+      "winey"
+    ],
+    "url": "https://item.rakuten.co.jp/daisen-coffee/coffee-385-r400g/",
+    "price": 3492,
+    "grams": 320,
+    "grams_estimated": true,
+    "shipping_included": false,
+    "in_stock": false,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 45,
+    "shop": "Caffe Cuore",
+    "name": "インドネシア トラジャ",
+    "roast": "選択式",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 0,
+      "clear": 0
+    },
+    "evidence": {},
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/caffecuore/d-007/",
+    "price": 2250,
+    "grams": 300,
+    "grams_estimated": true,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 46,
+    "shop": "珈琲工房リバティ",
+    "name": "ブラジル サントス",
+    "roast": "記載なし",
+    "scores": {
+      "bitter": 1,
+      "sour": 1,
+      "rich": 1,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 2,
+      "spicy": 0,
+      "roasted": 1,
+      "sweet": 2,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "酸味と苦味の調和"
+      ],
+      "sour": [
+        "酸味と苦味の調和"
+      ],
+      "rich": [
+        "コクのバランス"
+      ],
+      "nutty": [
+        "ローストナッツ",
+        "カカオ"
+      ],
+      "roasted": [
+        "香ばしいアロマ"
+      ],
+      "sweet": [
+        "自然な甘み",
+        "マイルド"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/liberty55/santos1k/",
+    "price": 6242,
+    "grams": 1000,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 47,
+    "shop": "THE BEANS",
+    "name": "Velvet Bloom イルガチェフェ",
+    "roast": "記載なし",
+    "scores": {
+      "bitter": 0,
+      "sour": 0,
+      "rich": 1,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 1
+    },
+    "evidence": {
+      "rich": [
+        "まろやかなコク"
+      ],
+      "sweet": [
+        "まろやか"
+      ],
+      "clear": [
+        "軽やか"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/thebeans/eth-washed-300/",
+    "price": 1350,
+    "grams": 100,
+    "grams_estimated": false,
+    "shipping_included": true,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  },
+  {
+    "id": 48,
+    "shop": "ポティエコーヒー",
+    "name": "ポティエブレンド",
+    "roast": "記載なし",
+    "scores": {
+      "bitter": 1,
+      "sour": 1,
+      "rich": 0,
+      "light": 0,
+      "fruity": 0,
+      "nutty": 0,
+      "spicy": 0,
+      "roasted": 0,
+      "sweet": 1,
+      "clear": 0
+    },
+    "evidence": {
+      "bitter": [
+        "苦味と酸味のバランス"
+      ],
+      "sour": [
+        "苦味と酸味のバランス"
+      ],
+      "sweet": [
+        "バランス・飲みやすい等"
+      ]
+    },
+    "notes": [],
+    "url": "https://item.rakuten.co.jp/potiercoffee/pb-01/",
+    "price": 1100,
+    "grams": 120,
+    "grams_estimated": true,
+    "shipping_included": false,
+    "in_stock": true,
+    "checked_on": "2027-01-01"
+  }
+]
