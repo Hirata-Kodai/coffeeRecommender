@@ -368,6 +368,28 @@ section.counter.taste {
   color: var(--soft);
 }
 
+.entrance {
+  border-top: 0;
+}
+
+.entrance input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 66px;
+  padding: 0 18px;
+  border: var(--line);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+}
+
+.entrance p {
+  min-height: 1.7em;
+  margin: 8px 0;
+}
+
 .taste-result {
   display: grid;
   align-content: start;

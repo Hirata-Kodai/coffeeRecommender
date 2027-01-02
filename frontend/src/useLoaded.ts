@@ -3,12 +3,14 @@ import { useCallback, useEffect, useState } from "react";
 export type Loaded<T> =
   | { status: "loading" }
   | { status: "ready"; value: T }
-  | { status: "failed"; retry: () => void };
+  | { status: "failed"; error: unknown; retry: () => void };
+
+type Done<T> = { key: string; attempt: number } & ({ value: T } | { error: unknown });
 
 /** key が変わるたびに読み直す。古い key の返事は捨てる。 */
 export function useLoaded<T>(key: string, load: (signal: AbortSignal) => Promise<T>): Loaded<T> {
   const [attempt, setAttempt] = useState(0);
-  const [done, setDone] = useState<{ key: string; attempt: number; value?: T } | null>(null);
+  const [done, setDone] = useState<Done<T> | null>(null);
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
 
   useEffect(() => {
@@ -17,8 +19,8 @@ export function useLoaded<T>(key: string, load: (signal: AbortSignal) => Promise
       (value) => {
         if (!controller.signal.aborted) setDone({ key, attempt, value });
       },
-      () => {
-        if (!controller.signal.aborted) setDone({ key, attempt });
+      (error: unknown) => {
+        if (!controller.signal.aborted) setDone({ key, attempt, error });
       },
     );
     return () => controller.abort();
@@ -26,7 +28,7 @@ export function useLoaded<T>(key: string, load: (signal: AbortSignal) => Promise
   }, [key, attempt]);
 
   if (done?.key !== key || done.attempt !== attempt) return { status: "loading" };
-  return done.value === undefined
-    ? { status: "failed", retry }
+  return "error" in done
+    ? { status: "failed", error: done.error, retry }
     : { status: "ready", value: done.value };
 }

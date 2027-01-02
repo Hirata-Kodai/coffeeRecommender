@@ -6,9 +6,12 @@ from pathlib import Path
 
 import httpx
 import pytest
+from botocore.exceptions import ClientError
 from fastapi.testclient import TestClient
 
-from coffee_app.journal import Journal
+from coffee_app.cloud import S3Shelf, read_secrets
+from coffee_app.entrance import Entrance
+from coffee_app.journal import FileShelf, Journal
 from coffee_app.main import create_app
 from coffee_app.words import Master
 
@@ -34,9 +37,9 @@ def answers(taste=DARK, aromas=(), dislikes=(), budget=None, **rest) -> dict:
 ORDER = answers(dislikes=["sour"], budget=800)
 
 
-def analyze(log_path) -> str:
+def analyze(*paths) -> str:
     done = subprocess.run(
-        [sys.executable, ANALYZE, log_path], capture_output=True, text=True, check=True
+        [sys.executable, ANALYZE, *paths], capture_output=True, text=True, check=True
     )
     return done.stdout
 
@@ -80,10 +83,12 @@ def gemini():
 
 @pytest.fixture
 def start(real_beans, gemini, log_path):
-    def start(api_key=None) -> TestClient:
+    def start(api_key=None, shelf=None, entrance=None) -> TestClient:
         client = httpx.Client(transport=httpx.MockTransport(gemini))
+        journal = Journal(shelf or FileShelf(log_path))
         return TestClient(
-            create_app(real_beans, Master(api_key, client), Journal(log_path))
+            create_app(real_beans, Master(api_key, client), journal, entrance),
+            base_url="https://testserver",
         )
 
     return start
@@ -403,3 +408,106 @@ class Test薦めた記録:
         ask_recommendation(start())
 
         assert "| 苦み寄り | 13 | 0 候補 | 0 候補 |" in analyze(log_path)
+
+
+class Test入口:
+    PHRASE = "aoi-yane-no-kissaten"
+    API = (
+        ("GET", "/api/menu", None),
+        ("POST", "/api/table", ORDER),
+        ("POST", "/api/words", {"step": "result", "order": ORDER}),
+        (
+            "POST",
+            "/api/recommendation",
+            {"conversation_id": CONVERSATION, "order": ORDER},
+        ),
+    )
+
+    @pytest.fixture
+    def guarded(self, start) -> TestClient:
+        other = "chiisana-hoshi-no-mise"
+        return start(api_key="key", entrance=Entrance([self.PHRASE, other]))
+
+    @pytest.mark.parametrize("cookie", [None, "あてずっぽう", PHRASE])
+    def test_合言葉がなければどの_api_も断り_Geminiも記録も使わない(
+        self, guarded, gemini, log_path, cookie
+    ):
+        headers = {"cookie": f"guest={cookie}".encode()} if cookie else {}
+        for method, path, body in self.API:
+            response = guarded.request(method, path, json=body, headers=headers)
+            assert response.status_code == 401, path
+        assert gemini.requests == []
+        assert not log_path.exists()
+
+    def test_合言葉を一度入れれば使える(self, guarded):
+        assert self.enter(guarded, f" {self.PHRASE} ").status_code == 204
+        for method, path, body in self.API:
+            assert guarded.request(method, path, json=body).status_code == 200, path
+
+    def test_違う合言葉は断る(self, guarded):
+        assert self.enter(guarded, "chigau-aikotoba-desu").status_code == 401
+        assert guarded.get("/api/menu").status_code == 401
+
+    def test_クッキーは画面のプログラムから読めず_合言葉も入らない(self, guarded):
+        cookie = self.enter(guarded, self.PHRASE).headers["set-cookie"]
+        assert "HttpOnly" in cookie and "Secure" in cookie
+        assert self.PHRASE not in cookie
+
+    def test_外した人の合言葉は使えなくなる(self, start, guarded):
+        self.enter(guarded, self.PHRASE)
+        later = start(entrance=Entrance(["chiisana-hoshi-no-mise"]))
+        later.cookies = guarded.cookies
+        assert later.get("/api/menu").status_code == 401
+
+    @pytest.mark.parametrize("phrases", [[], [""], ["mijikai"], [PHRASE, "mijikai"]])
+    def test_合言葉がないか短ければ開店しない(self, phrases):
+        with pytest.raises(ValueError):
+            Entrance(phrases)
+
+    @staticmethod
+    def enter(client, phrase):
+        return client.post("/api/entrance", json={"phrase": phrase})
+
+
+class FakeS3:
+    def __init__(self):
+        self.files: dict[str, bytes] = {}
+
+    def put_object(self, *, Bucket, Key, Body):
+        self.files[f"{Bucket}/{Key}"] = Body
+
+
+class TestAWS:
+    def test_記録を1件ずつ別のファイルに置き_フォルダーごと集計できる(
+        self, start, tmp_path
+    ):
+        s3 = FakeS3()
+        client = start(shelf=S3Shelf("shelf", s3))
+        ask_recommendation(client)
+        ask_recommendation(client, answers("middle"))
+        assert len(s3.files) == 2
+        for name, body in s3.files.items():
+            assert name.startswith("shelf/records/")
+            (tmp_path / Path(name).name).write_bytes(body)
+        assert "おすすめの表示 2回" in analyze(tmp_path)
+
+    def test_S3に書けなくても薦める(self, start):
+        class Broken:
+            def put_object(self, **_):
+                raise ClientError({"Error": {"Code": "AccessDenied"}}, "PutObject")
+
+        assert ask_recommendation(start(shelf=S3Shelf("shelf", Broken())))["picks"]
+
+    def test_秘密の値を_ページをまたいで読む(self):
+        class Pages:
+            def get_paginator(self, _):
+                return self
+
+            def paginate(self, **_):
+                yield {"Parameters": [{"Name": "/coffee/gemini-api-key", "Value": "k"}]}
+                yield {"Parameters": [{"Name": "/coffee/guests/me", "Value": "p"}]}
+
+        assert read_secrets("/coffee", Pages()) == {
+            "gemini-api-key": "k",
+            "guests/me": "p",
+        }

@@ -82,7 +82,10 @@ export type Words = {
   source: "gemini" | "template";
 };
 
-async function request<T>(path: string, signal: AbortSignal, body?: unknown): Promise<T> {
+/** 合言葉をまだ入れていないか、使えなくなった。 */
+export class NotInvited extends Error {}
+
+async function request<T>(path: string, signal?: AbortSignal, body?: unknown): Promise<T> {
   const response = await fetch(path, {
     signal,
     ...(body !== undefined && {
@@ -91,9 +94,13 @@ async function request<T>(path: string, signal: AbortSignal, body?: unknown): Pr
       body: JSON.stringify(body),
     }),
   });
+  if (response.status === 401) throw new NotInvited();
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
-  return response.json() as Promise<T>;
+  return response.status === 204 ? (undefined as T) : (response.json() as Promise<T>);
 }
+
+export const enter = (phrase: string) =>
+  request<void>("/api/entrance", undefined, { phrase });
 
 export const fetchMenu = (signal: AbortSignal) => request<Menu>("/api/menu", signal);
 export const fetchTable = (order: Order, signal: AbortSignal) =>

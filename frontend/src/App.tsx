@@ -1,5 +1,12 @@
 import { useEffect, useReducer, useRef } from "react";
-import { fetchMenu, fetchRecommendation, fetchTable, fetchWords, type Menu } from "./api";
+import {
+  fetchMenu,
+  fetchRecommendation,
+  fetchTable,
+  fetchWords,
+  type Menu,
+  NotInvited,
+} from "./api";
 import { Answers } from "./Answers";
 import { InkFilter, Picture } from "./art";
 import {
@@ -11,6 +18,7 @@ import {
   type Step,
   start,
 } from "./conversation";
+import { Entrance } from "./Entrance";
 import { BudgetQuestion, DetailQuestion } from "./questions";
 import { Result } from "./Result";
 import { Lowered, Stage } from "./Stage";
@@ -24,7 +32,10 @@ const GREETING = {
 
 export function App() {
   const menu = useLoaded("menu", fetchMenu);
-  if (menu.status === "failed") return <Trouble retry={menu.retry} />;
+  if (menu.status === "failed") {
+    if (menu.error instanceof NotInvited) return <Entrance onEnter={menu.retry} />;
+    return <Trouble retry={menu.retry} />;
+  }
   if (menu.status === "loading") return null;
   return <Counter menu={menu.value} />;
 }

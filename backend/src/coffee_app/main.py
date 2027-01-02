@@ -5,7 +5,7 @@ from typing import Literal
 from uuid import UUID
 
 import httpx
-from fastapi import FastAPI
+from fastapi import APIRouter, Depends, FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -31,7 +31,8 @@ from coffee_recommender import (
     tweaks_for,
 )
 
-from .journal import Journal
+from .entrance import Entrance
+from .journal import FileShelf, Journal, Shelf
 from .labels import (
     AROMAS,
     BUDGET_LABELS,
@@ -248,10 +249,19 @@ def _dislikes_out(flavors: tuple[Flavor, ...]) -> list[DislikeOut]:
     return [DislikeOut(id=f, label=FLAVORS[f]) for f in flavors]
 
 
-def create_app(beans: tuple[Bean, ...], master: Master, journal: Journal) -> FastAPI:
-    app = FastAPI(title="マスターの豆えらび")
+def create_app(
+    beans: tuple[Bean, ...],
+    master: Master,
+    journal: Journal,
+    entrance: Entrance | None = None,
+) -> FastAPI:
+    """entrance がなければ、誰でも使える。"""
+    app = FastAPI(title="マスターの豆えらび", openapi_url=None)
+    api = APIRouter(
+        prefix="/api", dependencies=[Depends(entrance.check)] if entrance else []
+    )
 
-    @app.get("/api/menu")
+    @api.get("/menu")
     def menu() -> MenuOut:
         return MenuOut(
             edges=EDGES,
@@ -266,7 +276,7 @@ def create_app(beans: tuple[Bean, ...], master: Master, journal: Journal) -> Fas
             checked_on=min(bean.checked_on for bean in beans).isoformat(),
         )
 
-    @app.post("/api/table")
+    @api.post("/table")
     def table(body: OrderIn) -> TableOut:
         order = body.to_order()
         laid = lay_table(beans, order)
@@ -275,7 +285,7 @@ def create_app(beans: tuple[Bean, ...], master: Master, journal: Journal) -> Fas
             lowered=_lowered_out(laid.lowered, order),
         )
 
-    @app.post("/api/recommendation")
+    @api.post("/recommendation")
     def recommendation(body: RecommendationIn) -> RecommendationOut:
         order = body.order.to_order()
         result = recommend(beans, order)
@@ -297,7 +307,7 @@ def create_app(beans: tuple[Bean, ...], master: Master, journal: Journal) -> Fas
             ],
         )
 
-    @app.post("/api/words")
+    @api.post("/words")
     def words(body: WordsIn) -> Words:
         order = body.order.to_order()
         scene: Scene
@@ -307,14 +317,40 @@ def create_app(beans: tuple[Bean, ...], master: Master, journal: Journal) -> Fas
             scene = TableScene(TableStep(body.step), order, lay_table(beans, order))
         return master.speak(scene)
 
+    app.include_router(api)
+    if entrance:
+        app.include_router(entrance.router())
     if FRONTEND_DIST.is_dir():
         app.mount("/", StaticFiles(directory=FRONTEND_DIST, html=True))
     return app
 
 
 def app() -> FastAPI:
-    api_key = os.environ.get("GEMINI_API_KEY")
+    """手元で動かす時の入口。"""
+    phrase = os.environ.get("COFFEE_PHRASE")
+    path = Path(os.environ.get("COFFEE_LOG_PATH", DEFAULT_LOG_PATH))
+    return _open_shop(
+        os.environ.get("GEMINI_API_KEY"),
+        FileShelf(path),
+        Entrance([phrase]) if phrase else None,
+    )
+
+
+def cloud_app() -> FastAPI:
+    """AWS で動かす時の入口。合言葉が1つもなければ起動しない。"""
+    from .cloud import S3Shelf, read_secrets
+
+    secrets = read_secrets(os.environ["COFFEE_SECRETS_PATH"])
+    guests = [value for name, value in secrets.items() if name.startswith("guests/")]
+    return _open_shop(
+        secrets.get("gemini-api-key"),
+        S3Shelf(os.environ["COFFEE_LOG_BUCKET"]),
+        Entrance(guests),
+    )
+
+
+def _open_shop(api_key: str | None, shelf: Shelf, entrance: Entrance | None) -> FastAPI:
     if not api_key:
-        logger.warning("GEMINI_API_KEY がないため、マスターの言葉は定型文になります")
-    journal = Journal(Path(os.environ.get("COFFEE_LOG_PATH", DEFAULT_LOG_PATH)))
-    return create_app(load_beans(BEANS_PATH), Master(api_key, httpx.Client()), journal)
+        logger.warning("Gemini のキーがないため、マスターの言葉は定型文になります")
+    master = Master(api_key, httpx.Client())
+    return create_app(load_beans(BEANS_PATH), master, Journal(shelf), entrance)

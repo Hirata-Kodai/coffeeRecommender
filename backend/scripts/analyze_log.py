@@ -1,6 +1,6 @@
 """薦めた記録を集計し、どんな豆を足すとよいかを表にする。
 
-uv run python scripts/analyze_log.py [記録のパス]
+uv run python scripts/analyze_log.py [記録のファイルかフォルダー ...]
 """
 
 import json
@@ -25,13 +25,19 @@ ROWS = {"苦み寄り": 1, "中くらい": 0, "酸味寄り": -1}
 COLUMNS = {"どっしり寄り": -1, "中くらい": 0, "さらっと寄り": 1}
 
 
-def load(path: Path) -> tuple[list[dict], list[dict]]:
+def read_lines(path: Path) -> list[str]:
+    """フォルダーなら、中の記録を名前(日時)の順に全部読む。"""
+    files = sorted(path.rglob("*.json*")) if path.is_dir() else [path]
+    return [line for f in files for line in f.read_text("utf-8").splitlines()]
+
+
+def load(paths: list[Path]) -> tuple[list[dict], list[dict]]:
     """地図で聞いた記録と、6つの瓶で聞いていた頃の記録に分ける。
 
     同じ相談で同じ答えの記録は、最後の1件だけを使う。
     """
     entries = {}
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in (line for path in paths for line in read_lines(path)):
         entry = json.loads(line)
         asked = ("conversation_id", "taste", "aromas", "likes", "dislikes", "budget")
         key = [entry.get(k) for k in (*asked, "price_order", "waivers", "tweak")]
@@ -111,15 +117,15 @@ def gap_rows(entries: list[dict]) -> list[list]:
 
 
 def main() -> None:
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_LOG_PATH
+    paths = [Path(arg) for arg in sys.argv[1:]] or [DEFAULT_LOG_PATH]
     beans = [b for b in load_beans(BEANS_PATH) if b.in_stock]
     table("地図の場所ごとの、販売中の豆の数", ["", *COLUMNS], map_rows(beans))
     unplaced = sum(b.x is None or b.y is None for b in beans)
     print(f"\nほかに、縦か横の記載がなく場所が決まらない豆が{unplaced}件あります。")
 
-    if not path.exists():
-        raise SystemExit(f"\n記録がまだありません: {path}")
-    entries, old = load(path)
+    if missing := [str(path) for path in paths if not path.exists()]:
+        raise SystemExit(f"\n記録がまだありません: {'、'.join(missing)}")
+    entries, old = load(paths)
     answers = [e for e in entries if not e["waivers"] and e["tweak"] is None]
 
     conversations = len({e["conversation_id"] for e in entries})
